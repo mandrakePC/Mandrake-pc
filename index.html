@@ -13,21 +13,10 @@
       display: flex;
       flex-direction: column;
       color: #f8f7ff;
-      /* Fondo morado estrellado listo por defecto.
-         Si subís una imagen llamada fondo.jpg, descomentá la línea de abajo: */
       background-color: #1f1638;
       background-image:
-        /* url("fondo.jpg"), */
-        radial-gradient(1.5px 1.5px at 15% 20%, rgba(255,255,255,0.85), transparent),
-        radial-gradient(1px 1px at 32% 45%, rgba(255,255,255,0.7), transparent),
-        radial-gradient(2px 2px at 58% 18%, rgba(235,220,255,0.9), transparent),
-        radial-gradient(1.5px 1.5px at 78% 35%, rgba(255,255,255,0.8), transparent),
-        radial-gradient(1px 1px at 88% 72%, rgba(255,255,255,0.75), transparent),
-        radial-gradient(1.5px 1.5px at 22% 78%, rgba(220,200,255,0.85), transparent),
-        radial-gradient(1px 1px at 48% 82%, rgba(255,255,255,0.65), transparent),
-        radial-gradient(2px 2px at 68% 60%, rgba(255,255,255,0.7), transparent),
-        radial-gradient(circle at 20% 25%, rgba(168, 85, 247, 0.38), transparent 45%),
-        radial-gradient(circle at 80% 75%, rgba(124, 58, 237, 0.35), transparent 50%),
+        linear-gradient(rgba(24, 14, 48, 0.45), rgba(24, 14, 48, 0.45)),
+        url("fondo.jpg"),
         linear-gradient(160deg, #2b1d52 0%, #3b226e 48%, #1e1538 100%);
       background-size: cover;
       background-position: center;
@@ -46,7 +35,6 @@
       gap: 24px;
     }
 
-    /* Cartel de bienvenida con deslizamiento */
     .welcome {
       text-align: center;
       max-width: 760px;
@@ -74,16 +62,20 @@
       color: #d8b4fe;
     }
 
-    /* Tarjeta clara tipo vidrio para Quiénes Somos */
+    /* Pantallas deslizables */
+    .page { display: none; width: 100%; max-width: 760px; }
+    .page.active {
+      display: block;
+      animation: slideInPage 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
     .card {
       width: 100%;
-      max-width: 760px;
       background: rgba(255, 255, 255, 0.94);
       color: #1f1b2e;
       border-radius: 22px;
       padding: 32px;
       box-shadow: 0 18px 42px rgba(15, 8, 35, 0.38);
-      animation: slideInBottom 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
     }
     .card h2 {
       font-size: 1.45rem;
@@ -107,13 +99,53 @@
       font-size: 0.95rem;
     }
 
+    /* Barra del botón y contador de 30s */
+    .actions-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid #ede9fe;
+    }
+    .btn-next {
+      background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+      color: #ffffff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(91, 33, 182, 0.28);
+      transition: transform 0.15s ease;
+    }
+    .btn-next:hover { transform: translateY(-2px); }
+    .btn-back {
+      background: #f5f3ff;
+      color: #5b21b6;
+      border: 1px solid #ddd6fe;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .timer-text {
+      color: #6d28d9;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
     @keyframes slideInTop {
       from { opacity: 0; transform: translateY(-36px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    @keyframes slideInBottom {
-      from { opacity: 0; transform: translateY(38px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes slideInPage {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: translateX(0); }
     }
 
     footer {
@@ -131,30 +163,77 @@
       <h1>Bienvenido a la página oficial de <span>Mandrake PC</span></h1>
     </header>
 
-    <section class="card">
-      <h2>¿Quiénes somos?</h2>
-      <p>
-        Hola, desde el equipo de <strong>Mandrake PC</strong> te damos la bienvenida a nuestra página web.
-      </p>
-      <p>
-        Somos un servicio técnico que nació hace <strong>2 años en Villa Mercedes</strong> con un objetivo claro:
-        ofrecer soluciones reales, honestas y a precios justos frente a la falta de respuestas técnicas claras
-        y los costos elevados que suelen encontrarse en el rubro.
-      </p>
-      <p>
-        En Mandrake PC convertimos tus ideas en equipos listos para rendir al máximo. Brindamos tanto
-        <strong>soporte remoto</strong> como <strong>servicio a domicilio</strong> si así lo preferís.
-      </p>
-      <div class="note">
-        <strong>Modalidad de atención:</strong> Actualmente no contamos con un local físico; atendemos desde
-        nuestro domicilio con coordinación previa, además de asistencia remota y visitas a domicilio.
-      </div>
-    </section>
+    <!-- PANTALLA 1: BIENVENIDA Y QUIÉNES SOMOS -->
+    <div class="page active" id="page-1">
+      <section class="card">
+        <h2>¿Quiénes somos?</h2>
+        <p>
+          Hola, desde el equipo de <strong>Mandrake PC</strong> te damos la bienvenida a nuestra página web.
+        </p>
+        <p>
+          Somos un servicio técnico que nació hace <strong>2 años en Villa Mercedes</strong> con un objetivo claro:
+          ofrecer soluciones reales, honestas y a precios justos frente a la falta de respuestas técnicas claras
+          y los costos elevados que suelen encontrarse en el rubro.
+        </p>
+        <p>
+          En Mandrake PC convertimos tus ideas en equipos listos para rendir al máximo. Brindamos tanto
+          <strong>soporte remoto</strong> como <strong>servicio a domicilio</strong> si así lo preferís.
+        </p>
+        <div class="note">
+          <strong>Modalidad de atención:</strong> Actualmente no contamos con un local físico; atendemos desde
+          nuestro domicilio con coordinación previa, además de asistencia remota y visitas a domicilio.
+        </div>
+
+        <div class="actions-bar">
+          <span class="timer-text" id="countdown-text">Avanzando en 30s...</span>
+          <button class="btn-next" onclick="irAServicios()">Opciones de servicio →</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- PANTALLA 2: OPCIONES DE SERVICIO -->
+    <div class="page" id="page-2">
+      <section class="card">
+        <h2>Opciones de servicio</h2>
+        <p>
+          Acá vamos a agregar todos los servicios, mantenimientos, instalaciones, soporte remoto y asesoramiento personalizado de <strong>Mandrake PC</strong>.
+        </p>
+        <div class="actions-bar">
+          <button class="btn-back" onclick="volverAInicio()">← Volver al inicio</button>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer>
     Mandrake PC — Servicio técnico en Villa Mercedes, San Luis
   </footer>
+
+  <script>
+    let segundos = 30;
+    const texto = document.getElementById('countdown-text');
+
+    const reloj = setInterval(() => {
+      segundos--;
+      if (segundos > 0) {
+        texto.textContent = `Avanzando en ${segundos}s...`;
+      } else {
+        irAServicios();
+      }
+    }, 1000);
+
+    function irAServicios() {
+      clearInterval(reloj);
+      document.getElementById('page-1').classList.remove('active');
+      document.getElementById('page-2').classList.add('active');
+    }
+
+    function volverAInicio() {
+      clearInterval(reloj);
+      texto.textContent = 'Pausado (tocá el botón cuando quieras)';
+      document.getElementById('page-2').classList.remove('active');
+      document.getElementById('page-1').classList.add('active');
+    }
+  </script>
 </body>
 </html>
-
