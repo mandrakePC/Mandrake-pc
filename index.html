@@ -1,1 +1,158 @@
-<h1>Mandrake PC</h1>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mandrake PC — Servicio Técnico en Villa Mercedes</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #18202c;
+      --muted: #5a6677;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #6d28d9;
+      --whatsapp: #16a34a;
+      --border: #e5eaf2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+    header {
+      background: linear-gradient(135deg, #ffffff 0%, #eef4ff 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 56px 0 48px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: #e0e7ff;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.02em; margin-bottom: 12px; }
+    .subtitle { color: var(--muted); font-size: 1.1rem; max-width: 620px; margin: 0 auto 28px; }
+    .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 13px 22px;
+      border-radius: 12px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-wa { background: var(--whatsapp); color: #fff; }
+    .btn-sec { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    section { padding: 44px 0; }
+    h2 { font-size: 1.55rem; margin-bottom: 18px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(24, 32, 44, 0.04);
+    }
+    .card h3 { font-size: 1.08rem; margin-bottom: 8px; color: var(--primary-dark); }
+    .card p { color: var(--muted); font-size: 0.96rem; }
+    .info-box {
+      background: var(--card);
+      border-left: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 22px;
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .info-box ul { padding-left: 20px; color: var(--muted); }
+    .info-box li { margin-bottom: 8px; }
+    footer {
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .links { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+    .links a { color: var(--primary-dark); font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="badge">Villa Mercedes, San Luis</div>
+      <h1>Mandrake PC</h1>
+      <p class="subtitle">
+        Servicio técnico de computadoras claro, rápido y sin vueltas. Mantenimiento,
+        soporte remoto por AnyDesk y atención a domicilio.
+      </p>
+      <div class="actions">
+        <a class="btn btn-wa" href="https://wa.me/5490000000000" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        <a class="btn btn-sec" href="#servicios">Ver servicios</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="servicios">
+      <h2>¿En qué te ayudo?</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Mantenimiento y limpieza</h3>
+          <p>Limpieza interna, cambio de pasta térmica y revisión de temperaturas para que no se apague ni haga ruido.</p>
+        </div>
+        <div class="card">
+          <h3>Instalación y optimización</h3>
+          <p>Sistema listo para usar, drivers al día y ajuste de inicio para ganar fluidez real.</p>
+        </div>
+        <div class="card">
+          <h3>Soporte remoto (AnyDesk)</h3>
+          <p>Soluciones rápidas de software y configuración sin moverte de tu casa.</p>
+        </div>
+        <div class="card">
+          <h3>Diagnóstico y armado</h3>
+          <p>Revisión de fallas, asesoramiento para comprar o mejorar piezas y presupuestos claros.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Modalidad y confianza</h2>
+      <div class="info-box">
+        <ul>
+          <li><strong>Atención:</strong> Remota, en taller o a domicilio (con recargo según distancia en moto).</li>
+          <li><strong>Seguridad:</strong> Los archivos o programas dudosos se analizan primero en entorno aislado (máquina virtual).</li>
+          <li><strong>Recepción:</strong> Si dejás el equipo, coordinamos estado previo y entrega con claridad.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div><strong>Mandrake PC</strong> — Consultas y presupuestos sin compromiso</div>
+      <div class="links">
+        <a href="https://wa.me/5490000000000" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:TU_CORREO@gmail.com">Gmail</a>
+        <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
