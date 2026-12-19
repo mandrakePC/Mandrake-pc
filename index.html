@@ -3,146 +3,214 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mandrake PC — Villa Mercedes</title>
+  <title>Mandrake PC — Servicio Técnico en Villa Mercedes, San Luis</title>
 
-  <!-- Etiquetas para vista previa en WhatsApp / Facebook -->
-  <meta name="description" content="Servicio técnico de PC en Villa Mercedes, San Luis. Soporte remoto, a domicilio y en nuestro domicilio. Precios claros y trato directo." />
-  <meta property="og:title" content="Mandrake PC — Servicio Técnico en Villa Mercedes" />
-  <meta property="og:description" content="Armado, mantenimiento, Windows, limpieza y promociones gamer o editores. Consultanos directo por WhatsApp." />
+  <!-- SEO y vista previa en WhatsApp / redes -->
+  <meta name="description" content="Servicio técnico informático en Villa Mercedes, San Luis. Soporte remoto, visitas coordinadas y atención en nuestro domicilio. Precios claros y trato directo." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#24163f" />
+  <link rel="canonical" href="https://mandrakepc.github.io/Mandrake-pc/" />
+
+  <meta property="og:locale" content="es_AR" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mandrake PC" />
+  <meta property="og:url" content="https://mandrakepc.github.io/Mandrake-pc/" />
+  <meta property="og:title" content="Mandrake PC — Servicio Técnico en Villa Mercedes" />
+  <meta property="og:description" content="Mantenimiento, armado, instalación de sistemas, seguridad y promociones para gamers o editores. Consultá por WhatsApp." />
+  <!-- Opcional: subí og-image.jpg (1200x630) al repo y descomentá:
+  <meta property="og:image" content="https://mandrakepc.github.io/Mandrake-pc/og-image.jpg" />
+  -->
 
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-deep: #160f29;
+      --bg-violet: #2c1b54;
+      --accent: #9333ea;
+      --accent-bright: #c084fc;
+      --glass: rgba(33, 29, 48, 0.56);
+      --glass-strong: rgba(18, 15, 28, 0.8);
+      --border: rgba(255, 255, 255, 0.16);
+      --border-accent: rgba(192, 132, 252, 0.52);
+      --text: #f6f4ff;
+      --text-muted: rgba(235, 230, 255, 0.84);
+      --ok: #86efac;
+      --no: #fca5a5;
+      --wa: #16a34a;
+      --wa-hover: #15803d;
+      --radius-card: 22px;
+      --radius-item: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      min-height: 100vh;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      color: #f8f7ff;
-      background-color: #1f1638;
+      color: var(--text);
+      background-color: var(--bg-deep);
       background-image:
-        linear-gradient(rgba(18, 12, 34, 0.3), rgba(18, 12, 34, 0.3)),
+        radial-gradient(circle at 18% 12%, rgba(147, 51, 234, 0.24), transparent 45%),
+        radial-gradient(circle at 85% 78%, rgba(88, 28, 135, 0.28), transparent 50%),
+        linear-gradient(rgba(16, 11, 30, 0.45), rgba(16, 11, 30, 0.55)),
         url("fondo.jpg"),
-        linear-gradient(160deg, #2b1d52 0%, #3b226e 48%, #1e1538 100%);
+        linear-gradient(160deg, var(--bg-violet) 0%, #1c1236 100%);
       background-size: cover;
       background-position: center;
-      background-attachment: fixed;
+      background-repeat: no-repeat;
       line-height: 1.65;
       overflow-x: hidden;
     }
 
-    main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 36px 20px 44px;
-      gap: 20px;
+    @media (min-width: 900px) {
+      body { background-attachment: fixed; }
     }
 
+    :focus-visible {
+      outline: 2px solid var(--accent-bright);
+      outline-offset: 3px;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 16px 88px;
+      gap: 18px;
+    }
+
+    /* Encabezado / Hero */
     .welcome {
       text-align: center;
-      max-width: 760px;
-      animation: slideInTop 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+      max-width: 780px;
+      animation: slideInTop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(216, 180, 254, 0.32);
       color: #f3e8ff;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       padding: 6px 16px;
       border-radius: 999px;
       margin-bottom: 12px;
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      box-shadow: 0 0 10px var(--accent-bright);
     }
     .welcome h1 {
-      font-size: clamp(1.85rem, 5vw, 2.9rem);
+      font-size: clamp(1.75rem, 4.8vw, 2.85rem);
       font-weight: 800;
-      letter-spacing: -0.02em;
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
     }
-    .welcome h1 span { color: #d8b4fe; }
+    .welcome h1 span {
+      background: linear-gradient(90deg, #e9d5ff, #c084fc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .welcome-sub {
+      margin-top: 8px;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+    }
 
-    /* PESTAÑAS / TABS SUPERIORES */
+    /* Navegación superior */
     .top-tabs {
       display: flex;
-      gap: 8px;
-      background: rgba(30, 27, 42, 0.52);
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(22, 19, 34, 0.65);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid var(--border);
       padding: 6px;
       border-radius: 999px;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      max-width: 100%;
     }
     .tab-btn {
       background: transparent;
       border: none;
-      color: rgba(243, 240, 255, 0.82);
+      color: var(--text-muted);
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       padding: 8px 18px;
       border-radius: 999px;
       cursor: pointer;
-      transition: background 0.25s ease, color 0.25s ease, transform 0.15s ease;
+      transition: background 0.22s ease, color 0.22s ease, transform 0.15s ease;
     }
-    .tab-btn:hover { color: #ffffff; }
+    .tab-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.08); }
     .tab-btn.active {
-      background: linear-gradient(135deg, #9333ea 0%, #6b21a8 100%);
+      background: linear-gradient(135deg, var(--accent) 0%, #5b21b6 100%);
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 4px 14px rgba(109, 40, 217, 0.45);
     }
 
-    /* Pantallas deslizables */
-    .page { display: none; width: 100%; max-width: 820px; }
+    /* Pantallas */
+    .page { display: none; width: 100%; max-width: 840px; }
     .page.active {
       display: block;
-      animation: slideInPage 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: slideInPage 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    /* TARJETA PRINCIPAL: GRIS DIFUMINADO TIPO VIDRIO */
+    /* Tarjeta vidrio difuminado */
     .card {
       width: 100%;
-      background: rgba(38, 35, 52, 0.46);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #f3f0ff;
-      border-radius: 22px;
-      padding: 32px;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: clamp(20px, 4vw, 34px);
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.48);
     }
     .card h2 {
-      font-size: 1.5rem;
-      color: #f5f3ff;
+      font-size: clamp(1.3rem, 2.8vw, 1.6rem);
+      color: #ffffff;
       margin-bottom: 12px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
     .card p {
-      color: rgba(243, 240, 255, 0.9);
-      font-size: 1.02rem;
-      margin-bottom: 14px;
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 13px;
     }
     .card p:last-of-type { margin-bottom: 0; }
 
     .note {
       margin-top: 18px;
       padding: 14px 18px;
-      border-left: 4px solid #c084fc;
-      background: rgba(20, 18, 30, 0.52);
-      border-radius: 10px;
+      border-left: 4px solid var(--accent-bright);
+      background: rgba(16, 14, 26, 0.58);
+      border-radius: 12px;
       color: #f3e8ff;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
 
-    .lead { color: rgba(235, 230, 255, 0.88); font-size: 0.98rem; margin-bottom: 16px; }
+    .lead { color: var(--text-muted); font-size: 0.97rem; margin-bottom: 14px; }
 
-    /* Botones de copiar contacto rápido */
+    /* Botones de contacto rápido */
     .copy-row {
       display: flex;
       flex-wrap: wrap;
@@ -150,47 +218,47 @@
       margin-top: 18px;
     }
     .btn-copy {
-      background: rgba(22, 20, 32, 0.58);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(18, 15, 28, 0.65);
+      border: 1px solid var(--border);
       color: #f3e8ff;
       font-family: inherit;
       font-size: 0.88rem;
       font-weight: 600;
-      padding: 9px 14px;
-      border-radius: 10px;
+      padding: 10px 15px;
+      border-radius: 11px;
       cursor: pointer;
       transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
     }
     .btn-copy:hover {
-      background: rgba(45, 40, 66, 0.78);
-      border-color: rgba(216, 180, 254, 0.55);
+      background: rgba(68, 44, 118, 0.72);
+      border-color: var(--border-accent);
       transform: translateY(-1px);
     }
     .btn-copy.copied {
-      background: rgba(22, 163, 74, 0.85);
-      border-color: rgba(134, 239, 172, 0.7);
+      background: rgba(22, 163, 74, 0.88);
+      border-color: rgba(134, 239, 172, 0.75);
       color: #ffffff;
     }
 
-    /* DESPLEGABLES: VIDRIO GRIS Y MÁS OPACO AL ABRIR */
+    /* Desplegables de servicios */
     .services-list {
       display: flex;
       flex-direction: column;
       gap: 12px;
-      margin-top: 12px;
+      margin-top: 10px;
     }
     .service-item {
       width: 100%;
-      background: rgba(45, 42, 60, 0.42);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 16px;
+      background: rgba(45, 40, 64, 0.46);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-item);
       overflow: hidden;
-      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      transition: background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
     }
     .service-item.open {
-      background: rgba(18, 16, 26, 0.72);
-      border-color: rgba(192, 132, 252, 0.55);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+      background: var(--glass-strong);
+      border-color: var(--border-accent);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
     }
     .service-trigger {
       width: 100%;
@@ -201,62 +269,76 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 14px;
       font-family: inherit;
-      font-size: 1.05rem;
+      font-size: clamp(0.98rem, 2.2vw, 1.06rem);
       font-weight: 700;
       color: #ffffff;
       text-align: left;
     }
-    .service-trigger .arrow {
-      font-size: 0.85rem;
-      color: #d8b4fe;
-      transition: transform 0.35s ease;
+    .service-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-    .service-item.open .service-trigger .arrow {
-      transform: rotate(180deg);
+    .service-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(147, 51, 234, 0.24);
+      border: 1px solid rgba(216, 180, 254, 0.28);
+      font-size: 0.95rem;
+      flex-shrink: 0;
     }
+    .arrow {
+      font-size: 0.82rem;
+      color: var(--accent-bright);
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+    }
+    .service-item.open .arrow { transform: rotate(180deg); }
 
-    /* Animación smooth controlada con max-height */
     .service-panel {
       max-height: 0;
       overflow: hidden;
       opacity: 0;
-      transition: max-height 0.4s ease, opacity 0.35s ease;
+      transition: max-height 0.38s ease, opacity 0.3s ease;
     }
-    .service-item.open .service-panel {
-      opacity: 1;
-    }
+    .service-item.open .service-panel { opacity: 1; }
+
     .service-body {
-      padding: 14px 20px 18px 20px;
+      padding: 14px 20px 18px;
       border-top: 1px dashed rgba(255, 255, 255, 0.18);
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
-    .service-body p { font-size: 0.94rem; color: rgba(240, 236, 255, 0.9); margin-bottom: 0; }
+    .service-body p { font-size: 0.94rem; color: var(--text-muted); margin-bottom: 0; }
 
     .service-other {
       width: 100%;
-      background: rgba(22, 20, 32, 0.6);
-      border: 1px solid rgba(216, 180, 254, 0.4);
-      border-radius: 16px;
+      background: rgba(20, 17, 32, 0.68);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-item);
       padding: 18px 20px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
     .service-other h3 { font-size: 1.05rem; color: #f3e8ff; }
-    .service-other p { font-size: 0.94rem; color: rgba(240, 236, 255, 0.9); margin-bottom: 0; }
+    .service-other p { font-size: 0.94rem; color: var(--text-muted); margin-bottom: 0; }
 
-    /* Bloque de reglas rápidas */
     .rules-box {
       margin-top: 16px;
-      padding: 14px 18px;
+      padding: 15px 18px;
       border-radius: 14px;
-      background: rgba(20, 18, 30, 0.56);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(18, 15, 28, 0.62);
+      border: 1px solid var(--border);
       font-size: 0.9rem;
-      color: rgba(235, 230, 255, 0.9);
+      color: var(--text-muted);
     }
     .rules-box strong { color: #e9d5ff; }
     .rules-box ul {
@@ -264,7 +346,7 @@
       margin-top: 6px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
     }
 
     .checks {
@@ -274,66 +356,74 @@
       flex-direction: column;
       gap: 4px;
     }
-    .checks li.ok { color: #86efac; font-weight: 600; }
-    .checks li.no { color: #fca5a5; font-weight: 500; opacity: 0.92; }
+    .checks li.ok { color: var(--ok); font-weight: 600; }
+    .checks li.no { color: var(--no); font-weight: 500; opacity: 0.92; }
 
     .btn-wa {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       width: fit-content;
-      background: #16a34a;
-      color: #fff;
+      background: var(--wa);
+      color: #ffffff;
       text-decoration: none;
       font-weight: 700;
       font-size: 0.93rem;
       padding: 10px 18px;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35);
-      transition: transform 0.15s ease;
+      border-radius: 11px;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.34);
+      transition: background 0.2s ease, transform 0.15s ease;
     }
-    .btn-wa:hover { transform: translateY(-1px); }
+    .btn-wa:hover { background: var(--wa-hover); transform: translateY(-1px); }
 
-    /* Promociones vidrio gris */
+    /* Promociones */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
       gap: 16px;
       margin-top: 12px;
     }
     .promo-box {
-      background: rgba(24, 22, 34, 0.56);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 16px;
+      background: rgba(22, 19, 34, 0.62);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-item);
       padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+      transition: border-color 0.25s ease, transform 0.2s ease;
+    }
+    .promo-box:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
     }
     .promo-box.full-width {
       grid-column: 1 / -1;
-      border-color: rgba(216, 180, 254, 0.45);
+      border-color: var(--border-accent);
     }
-    .promo-box h3 { font-size: 1.06rem; color: #f3e8ff; margin-bottom: 4px; }
-    .promo-box p { font-size: 0.93rem; color: rgba(240, 236, 255, 0.9); margin-bottom: 0; }
+    .promo-box h3 { font-size: 1.06rem; color: #f3e8ff; margin-bottom: 5px; }
+    .promo-box p { font-size: 0.93rem; color: var(--text-muted); margin-bottom: 0; }
     .price-row {
       display: flex;
       align-items: baseline;
+      flex-wrap: wrap;
       gap: 10px;
       padding-top: 10px;
       border-top: 1px dashed rgba(216, 180, 254, 0.35);
     }
-    .price-new { font-size: 1.4rem; font-weight: 800; color: #4ade80; }
-    .price-old { font-size: 0.96rem; color: #f87171; text-decoration: line-through; font-weight: 600; }
+    .price-new { font-size: 1.42rem; font-weight: 800; color: #4ade80; }
+    .price-old { font-size: 0.95rem; color: #f87171; text-decoration: line-through; font-weight: 600; }
     .disclaimer {
       font-size: 0.81rem !important;
-      color: rgba(226, 232, 240, 0.85) !important;
+      color: rgba(226, 232, 240, 0.86) !important;
       background: rgba(255, 255, 255, 0.08);
-      padding: 8px 10px;
-      border-radius: 8px;
-      margin-top: 6px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      margin-top: 8px;
     }
 
-    /* Barra de navegación */
+    /* Barra de navegación inferior */
     .actions-bar {
       display: flex;
       justify-content: space-between;
@@ -342,60 +432,92 @@
       gap: 12px;
       margin-top: 22px;
       padding-top: 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      border-top: 1px solid var(--border);
     }
     .btn-next {
-      background: linear-gradient(135deg, #9333ea 0%, #6b21a8 100%);
+      background: linear-gradient(135deg, var(--accent) 0%, #5b21b6 100%);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       padding: 12px 22px;
       border-radius: 12px;
       font-weight: 700;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
-      transition: transform 0.15s ease;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease, filter 0.2s ease;
     }
-    .btn-next:hover { transform: translateY(-2px); }
+    .btn-next:hover { transform: translateY(-2px); filter: brightness(1.06); }
     .btn-back {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.1);
       color: #f3e8ff;
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      border: 1px solid var(--border);
       padding: 10px 18px;
       border-radius: 12px;
       font-weight: 600;
       font-size: 0.92rem;
       cursor: pointer;
+      transition: background 0.2s ease;
     }
+    .btn-back:hover { background: rgba(255, 255, 255, 0.16); }
     .timer-text { color: #e9d5ff; font-size: 0.88rem; font-weight: 600; }
 
+    /* Acceso rápido WhatsApp */
+    .wa-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--wa);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 12px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: transform 0.18s ease, background 0.2s ease;
+    }
+    .wa-fab:hover { background: var(--wa-hover); transform: translateY(-2px); }
+
     @keyframes slideInTop {
-      from { opacity: 0; transform: translateY(-36px); }
+      from { opacity: 0; transform: translateY(-26px); }
       to { opacity: 1; transform: translateY(0); }
     }
     @keyframes slideInPage {
-      from { opacity: 0; transform: translateX(40px); }
-      to { opacity: 1; transform: translateX(0); }
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
 
     footer {
       text-align: center;
-      padding: 18px 20px;
-      color: rgba(243, 232, 255, 0.85);
-      font-size: 0.9rem;
+      padding: 18px 20px 28px;
+      color: rgba(243, 232, 255, 0.82);
+      font-size: 0.88rem;
     }
   </style>
 </head>
 <body>
   <main>
     <header class="welcome">
-      <div class="badge">Villa Mercedes, San Luis</div>
+      <div class="badge"><span class="badge-dot" aria-hidden="true"></span>Villa Mercedes, San Luis</div>
       <h1>Bienvenido a la página oficial de <span>Mandrake PC</span></h1>
+      <p class="welcome-sub">Soporte técnico claro, diagnóstico honesto y atención directa.</p>
     </header>
 
-    <!-- PESTAÑAS ARRIBA -->
     <nav class="top-tabs" aria-label="Navegación principal">
-      <button class="tab-btn active" type="button" onclick="irAPagina(1)">Inicio</button>
+      <button class="tab-btn active" type="button" aria-current="page" onclick="irAPagina(1)">Inicio</button>
       <button class="tab-btn" type="button" onclick="irAPagina(2)">Servicios</button>
       <button class="tab-btn" type="button" onclick="irAPagina(3)">Promos</button>
     </nav>
@@ -403,7 +525,7 @@
     <!-- PANTALLA 1: BIENVENIDA -->
     <div class="page active" id="page-1">
       <section class="card">
-        <h2>¿Quiénes somos?</h2>
+        <h2>⚡ ¿Quiénes somos?</h2>
         <p>Hola, desde el equipo de <strong>Mandrake PC</strong> te damos la bienvenida a nuestra página web.</p>
         <p>
           Somos un servicio técnico que nació hace <strong>2 años en Villa Mercedes</strong> con un objetivo claro:
@@ -411,12 +533,12 @@
           y los costos elevados que suelen encontrarse en el rubro.
         </p>
         <p>
-          En Mandrake PC convertimos tus ideas en equipos listos para rendir al máximo. Brindamos tanto
-          <strong>soporte remoto</strong> como <strong>servicio a domicilio</strong> si así lo preferís.
+          En Mandrake PC dejamos tu equipo listo para trabajar o rendir mejor, combinando
+          <strong>soporte remoto</strong>, <strong>visitas coordinadas</strong> y recepción en nuestro domicilio.
         </p>
         <div class="note">
-          <strong>Modalidad de atención:</strong> Actualmente no contamos con un local físico; atendemos desde
-          nuestro domicilio con coordinación previa, además de asistencia remota y visitas a domicilio.
+          <strong>Modalidad de atención:</strong> No contamos con local comercial a la calle; atendemos en nuestro
+          domicilio con turno previo, además de asistencia remota y visitas a domicilio según disponibilidad y zona.
         </div>
 
         <div class="copy-row">
@@ -426,117 +548,117 @@
 
         <div class="actions-bar">
           <span class="timer-text" id="countdown-text">Avanzando en 30s...</span>
-          <button class="btn-next" onclick="irAPagina(2)">Opciones de servicio →</button>
+          <button class="btn-next" type="button" onclick="irAPagina(2)">Opciones de servicio →</button>
         </div>
       </section>
     </div>
 
-    <!-- PANTALLA 2: OPCIONES DESPLEGABLES SMOOTH -->
+    <!-- PANTALLA 2: SERVICIOS -->
     <div class="page" id="page-2">
       <section class="card">
-        <h2>Opciones de servicio</h2>
-        <p class="lead">Tocá una opción para desplegar los detalles y contactarnos por WhatsApp:</p>
+        <h2>🛠️ Opciones de servicio</h2>
+        <p class="lead">Tocá una opción para desplegar la modalidad y consultar por WhatsApp:</p>
 
         <div class="services-list">
           <div class="service-item">
-            <button class="service-trigger" type="button" onclick="toggleServicio(this)">
-              <span>1. Consulta técnica</span>
-              <span class="arrow">▼</span>
+            <button class="service-trigger" type="button" aria-expanded="false" onclick="toggleServicio(this)">
+              <span class="service-title"><span class="service-icon" aria-hidden="true">🩺</span>1. Consulta técnica</span>
+              <span class="arrow" aria-hidden="true">▼</span>
             </button>
             <div class="service-panel">
               <div class="service-body">
-                <p>Asesoramiento general, dudas de rendimiento, fallas o presupuesto.</p>
+                <p>Asesoramiento general, dudas de rendimiento, diagnóstico inicial o presupuesto.</p>
                 <ul class="checks">
                   <li class="ok">✅ Soporte remoto</li>
                   <li class="ok">✅ A tu domicilio</li>
                   <li class="ok">✅ En nuestro domicilio</li>
                 </ul>
-                <a class="btn-wa" href="https://wa.me/5492657307734?text=Hola%20equipo%20de%20Mandrake%2C%20tengo%20una%20consulta." target="_blank" rel="noopener">💬 Consultar por WhatsApp</a>
+                <a class="btn-wa" href="https://wa.me/5492657307734?text=Hola%20equipo%20de%20Mandrake%2C%20tengo%20una%20consulta." target="_blank" rel="noopener noreferrer">💬 Consultar por WhatsApp</a>
               </div>
             </div>
           </div>
 
           <div class="service-item">
-            <button class="service-trigger" type="button" onclick="toggleServicio(this)">
-              <span>2. Armado de PC o mantenimiento</span>
-              <span class="arrow">▼</span>
+            <button class="service-trigger" type="button" aria-expanded="false" onclick="toggleServicio(this)">
+              <span class="service-title"><span class="service-icon" aria-hidden="true">🧩</span>2. Armado de PC o mantenimiento</span>
+              <span class="arrow" aria-hidden="true">▼</span>
             </button>
             <div class="service-panel">
               <div class="service-body">
-                <p>Armado a medida, limpieza interna, cambio de pasta térmica y revisión.</p>
+                <p>Armado a medida, limpieza interna, recambio de pasta térmica y revisión general.</p>
                 <ul class="checks">
                   <li class="no">❌ Soporte remoto</li>
                   <li class="ok">✅ A tu domicilio</li>
                   <li class="ok">✅ En nuestro domicilio</li>
                 </ul>
-                <a class="btn-wa" href="https://wa.me/5492657307734?text=Hola%20equipo%20de%20Mandrake%2C%20tengo%20una%20consulta." target="_blank" rel="noopener">💬 Consultar por WhatsApp</a>
+                <a class="btn-wa" href="https://wa.me/5492657307734?text=Hola%20equipo%20de%20Mandrake%2C%20tengo%20una%20consulta." target="_blank" rel="noopener noreferrer">💬 Consultar por WhatsApp</a>
               </div>
             </div>
           </div>
 
           <div class="service-item">
-            <button class="service-trigger" type="button" onclick="toggleServicio(this)">
-              <span>3. Instalación o actualización de SO / drivers</span>
-              <span class="arrow">▼</span>
+            <button class="service-trigger" type="button" aria-expanded="false" onclick="toggleServicio(this)">
+              <span class="service-title"><span class="service-icon" aria-hidden="true">💿</span>3. Instalación o actualización de SO / drivers</span>
+              <span class="arrow" aria-hidden="true">▼</span>
             </button>
             <div class="service-panel">
               <div class="service-body">
-                <p>Windows 10, 11 o optimizados, controladores y puesta a punto.</p>
+                <p>Instalación limpia de Windows 10 o Windows 11 (o configuraciones livianas según hardware), controladores y puesta a punto.</p>
                 <ul class="checks">
                   <li class="no">❌ Soporte remoto</li>
                   <li class="ok">✅ A tu domicilio</li>
                   <li class="ok">✅ En nuestro domicilio</li>
                 </ul>
-                <a class="btn-wa" href="https://wa.me/5492657307734?text=Hola%20equipo%20de%20Mandrake%2C%20tengo%20una%20consulta." target="_blank" rel="noopener">💬 Consultar por WhatsApp</a>
+                <a class="btn-wa" href="https://wa.me/5492657307734?text=Hola%20equipo%20de%20Mandrake%2C%20tengo%20una%20consulta." target="_blank" rel="noopener noreferrer">💬 Consultar por WhatsApp</a>
               </div>
             </div>
           </div>
 
           <div class="service-item">
-            <button class="service-trigger" type="button" onclick="toggleServicio(this)">
-              <span>4. Seguridad de mi PC</span>
-              <span class="arrow">▼</span>
+            <button class="service-trigger" type="button" aria-expanded="false" onclick="toggleServicio(this)">
+              <span class="service-title"><span class="service-icon" aria-hidden="true">🛡️</span>4. Seguridad de mi PC</span>
+              <span class="arrow" aria-hidden="true">▼</span>
             </button>
             <div class="service-panel">
               <div class="service-body">
-                <p>Análisis profundo, detección y eliminación de virus o amenazas.</p>
+                <p>Revisión de archivos sospechosos, limpieza de software no deseado y recomendaciones de resguardo.</p>
                 <ul class="checks">
                   <li class="no">❌ Soporte remoto</li>
                   <li class="ok">✅ A tu domicilio</li>
                   <li class="ok">✅ En nuestro domicilio</li>
                 </ul>
-                <a class="btn-wa" href="https://wa.me/5492657307734?text=Hola%20equipo%20de%20Mandrake%2C%20tengo%20una%20consulta." target="_blank" rel="noopener">💬 Consultar por WhatsApp</a>
+                <a class="btn-wa" href="https://wa.me/5492657307734?text=Hola%20equipo%20de%20Mandrake%2C%20tengo%20una%20consulta." target="_blank" rel="noopener noreferrer">💬 Consultar por WhatsApp</a>
               </div>
             </div>
           </div>
 
           <div class="service-other">
             <h3>5. ¿Otro tipo de consulta?</h3>
-            <p>¿Tenés algún otro problema o algo en específico? Escribinos directo:</p>
-            <a class="btn-wa" href="https://wa.me/5492657307734?text=Hola%20equipo%20de%20Mandrake%2C%20tengo%20una%20consulta." target="_blank" rel="noopener">💬 Consultar por WhatsApp</a>
+            <p>¿Tenés una falla puntual, compra de componentes o migración de datos? Escribinos directo:</p>
+            <a class="btn-wa" href="https://wa.me/5492657307734?text=Hola%20equipo%20de%20Mandrake%2C%20tengo%20una%20consulta." target="_blank" rel="noopener noreferrer">💬 Consultar por WhatsApp</a>
           </div>
         </div>
 
         <div class="rules-box">
-          <strong>Info rápida antes de coordinar:</strong>
+          <strong>Condiciones rápidas de atención:</strong>
           <ul>
-            <li>• Visitas a domicilio dentro de Villa Mercedes pueden llevar un pequeño recargo según la distancia.</li>
-            <li>• Si traés el equipo a nuestro domicilio, coordinamos horario previamente por WhatsApp.</li>
-            <li>• Todo trabajo se revisa primero para confirmarte el estado real y el presupuesto final.</li>
+            <li>• Visitas a domicilio dentro de Villa Mercedes sujetas a agenda; puede aplicar recargo por distancia.</li>
+            <li>• Para dejar equipos en nuestro domicilio, coordinamos día y horario previamente por WhatsApp.</li>
+            <li>• El diagnóstico previo define el alcance real; las licencias de software corren por cuenta del cliente o según lo acordado.</li>
           </ul>
         </div>
 
         <div class="actions-bar">
-          <button class="btn-back" onclick="irAPagina(1)">← Volver al inicio</button>
-          <button class="btn-next" onclick="irAPagina(3)">Promociones y Especiales →</button>
+          <button class="btn-back" type="button" onclick="irAPagina(1)">← Volver al inicio</button>
+          <button class="btn-next" type="button" onclick="irAPagina(3)">Promociones y Especiales →</button>
         </div>
       </section>
     </div>
 
-    <!-- PANTALLA 3: PROMOCIONES Y STREAMING -->
+    <!-- PANTALLA 3: PROMOCIONES -->
     <div class="page" id="page-3">
       <section class="card">
-        <h2>Promociones y servicios especiales</h2>
+        <h2>✨ Promociones y servicios especiales</h2>
         <div class="grid">
           <div class="promo-box">
             <div>
@@ -552,7 +674,7 @@
             <div>
               <h3>Promoción Gamer</h3>
               <p>Windows 10/11 (u optimizado) + limpieza + pasta térmica + optimización + <strong>3 juegos gratis</strong>.</p>
-              <p class="disclaimer">Los 3 juegos se revisan en entorno virtual y antivirus; lo que instales aparte corre por tu cuenta.</p>
+              <p class="disclaimer">Los 3 juegos se verifican previamente en entorno de pruebas y antivirus; lo que instales por tu cuenta es bajo tu responsabilidad.</p>
             </div>
             <div class="price-row">
               <span class="price-new">$20.000</span>
@@ -562,7 +684,7 @@
           <div class="promo-box">
             <div>
               <h3>Promoción para Editores</h3>
-              <p>Limpieza + Windows 10/11 + Office activado + Adobe (Photoshop, After Effects; otros a consultar).</p>
+              <p>Limpieza + Windows 10/11 + Office + suite Adobe (Photoshop, After Effects; otros a consultar, sujeto a licencia/disponibilidad).</p>
             </div>
             <div class="price-row">
               <span class="price-new">$18.000</span>
@@ -571,25 +693,29 @@
           </div>
           <div class="promo-box full-width">
             <h3>🎥 Asesoramiento para Streaming</h3>
-            <p>Consejos de hardware, OBS y ajustes para transmitir sin tirones.</p>
-            <a class="btn-wa" href="https://wa.me/5492657307734?text=Hola%20equipo%20de%20Mandrake%2C%20tengo%20una%20consulta." target="_blank" rel="noopener">💬 Consultar por WhatsApp</a>
+            <p>Orientación de hardware, configuración de OBS y ajustes de red para transmitir con mayor estabilidad.</p>
+            <a class="btn-wa" href="https://wa.me/5492657307734?text=Hola%20equipo%20de%20Mandrake%2C%20tengo%20una%20consulta." target="_blank" rel="noopener noreferrer">💬 Consultar por WhatsApp</a>
           </div>
         </div>
 
         <div class="note">
-          <strong>Trato directo y sin sorpresas:</strong> Si al revisar el equipo hace falta algún repuesto extra o cambio de pieza, te avisamos y pasamos el valor antes de realizar cualquier trabajo.
+          <strong>Trato directo y sin sorpresas:</strong> Si durante la revisión se detecta un repuesto faltante o falla adicional, te informamos el presupuesto antes de avanzar.
         </div>
 
         <div class="actions-bar">
-          <button class="btn-back" onclick="irAPagina(2)">← Volver a Servicios</button>
-          <button class="btn-next" onclick="irAPagina(1)">Volver al inicio</button>
+          <button class="btn-back" type="button" onclick="irAPagina(2)">← Volver a Servicios</button>
+          <button class="btn-next" type="button" onclick="irAPagina(1)">Volver al inicio</button>
         </div>
       </section>
     </div>
   </main>
 
+  <a class="wa-fab" href="https://wa.me/5492657307734?text=Hola%20equipo%20de%20Mandrake%2C%20tengo%20una%20consulta." target="_blank" rel="noopener noreferrer" aria-label="Consultar a Mandrake PC por WhatsApp">
+    💬 WhatsApp
+  </a>
+
   <footer>
-    Mandrake PC — Servicio técnico en Villa Mercedes, San Luis
+    Mandrake PC — Servicio técnico informático en Villa Mercedes, San Luis
   </footer>
 
   <script>
@@ -597,15 +723,23 @@
     const texto = document.getElementById('countdown-text');
     const reloj = setInterval(() => {
       segundos--;
-      if (segundos > 0) texto.textContent = `Avanzando en ${segundos}s...`;
-      else irAPagina(2);
+      if (segundos > 0) {
+        if (texto) texto.textContent = `Avanzando en ${segundos}s...`;
+      } else {
+        irAPagina(2);
+      }
     }, 1000);
 
     function irAPagina(num) {
       clearInterval(reloj);
-      if (texto) texto.textContent = 'Pausado (tocá el botón cuando quieras)';
+      if (texto) texto.textContent = 'Navegación manual activa';
       document.querySelectorAll('.page').forEach((p, idx) => p.classList.toggle('active', idx + 1 === num));
-      document.querySelectorAll('.tab-btn').forEach((b, idx) => b.classList.toggle('active', idx + 1 === num));
+      document.querySelectorAll('.tab-btn').forEach((b, idx) => {
+        const active = idx + 1 === num;
+        b.classList.toggle('active', active);
+        if (active) b.setAttribute('aria-current', 'page');
+        else b.removeAttribute('aria-current');
+      });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -615,32 +749,50 @@
       const estaAbierto = item.classList.contains('open');
 
       if (estaAbierto) {
-        panel.style.maxHeight = null;
+        panel.style.maxHeight = '0px';
         item.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
       } else {
         item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
         panel.style.maxHeight = panel.scrollHeight + 'px';
       }
     }
 
+    window.addEventListener('resize', () => {
+      document.querySelectorAll('.service-item.open .service-panel').forEach((panel) => {
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      });
+    });
+
     function copiarTexto(valor, btn, labelOriginal) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(valor).then(() => mostrarCopiado(btn, labelOriginal));
+        navigator.clipboard.writeText(valor)
+          .then(() => mostrarCopiado(btn, labelOriginal))
+          .catch(() => copiarFallback(valor, btn, labelOriginal));
       } else {
-        const input = document.createElement('input');
-        input.value = valor;
-        document.body.appendChild(input);
-        input.select();
-        document.execCommand('copy');
-        document.body.removeChild(input);
-        mostrarCopiado(btn, labelOriginal);
+        copiarFallback(valor, btn, labelOriginal);
       }
+    }
+
+    function copiarFallback(valor, btn, labelOriginal) {
+      const input = document.createElement('input');
+      input.value = valor;
+      input.setAttribute('readonly', '');
+      input.style.position = 'fixed';
+      input.style.opacity = '0';
+      document.body.appendChild(input);
+      input.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(input);
+      mostrarCopiado(btn, labelOriginal);
     }
 
     function mostrarCopiado(btn, labelOriginal) {
       btn.classList.add('copied');
       btn.textContent = '✅ ¡Copiado!';
-      setTimeout(() => {
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(() => {
         btn.classList.remove('copied');
         btn.textContent = labelOriginal;
       }, 1800);
