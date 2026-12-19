@@ -58,12 +58,10 @@
       letter-spacing: -0.02em;
       text-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
     }
-    .welcome h1 span {
-      color: #d8b4fe;
-    }
+    .welcome h1 span { color: #d8b4fe; }
 
     /* Pantallas deslizables */
-    .page { display: none; width: 100%; max-width: 900px; }
+    .page { display: none; width: 100%; max-width: 820px; }
     .page.active {
       display: block;
       animation: slideInPage 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -99,9 +97,9 @@
       font-size: 0.95rem;
     }
 
-    .lead { color: #4b445f; font-size: 0.98rem; margin-bottom: 18px; }
+    .lead { color: #4b445f; font-size: 0.98rem; margin-bottom: 16px; }
 
-    /* Acordeón de servicios (todos a lo ancho) */
+    /* Desplegables con flechita (todos largos) */
     .services-list {
       display: flex;
       flex-direction: column;
@@ -109,15 +107,15 @@
       margin-top: 12px;
     }
     details.service-item {
+      width: 100%;
       background: #faf9ff;
       border: 1px solid #e9e4ff;
       border-radius: 16px;
       overflow: hidden;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     details.service-item[open] {
       border-color: #a78bfa;
-      box-shadow: 0 8px 20px rgba(91, 33, 182, 0.12);
+      box-shadow: 0 6px 18px rgba(91, 33, 182, 0.12);
     }
     details.service-item summary {
       list-style: none;
@@ -126,7 +124,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 1.06rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: #4c1d95;
       user-select: none;
@@ -142,41 +140,53 @@
       transform: rotate(180deg);
     }
     .service-body {
-      padding: 0 20px 18px 20px;
+      padding: 14px 20px 18px 20px;
       border-top: 1px dashed #e9e4ff;
-      padding-top: 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
-    .service-body p {
-      font-size: 0.94rem;
-      color: #4b445f;
-      margin-bottom: 0;
-    }
+    .service-body p { font-size: 0.94rem; color: #4b445f; margin-bottom: 0; }
+
     .service-other {
+      width: 100%;
       background: #f5f3ff;
       border: 1px solid #d8b4fe;
       border-radius: 16px;
       padding: 18px 20px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
-    .service-other h3 {
-      font-size: 1.06rem;
-      color: #4c1d95;
+    .service-other h3 { font-size: 1.05rem; color: #4c1d95; }
+    .service-other p { font-size: 0.94rem; color: #4b445f; margin-bottom: 0; }
+
+    .checks {
+      list-style: none;
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
-    .service-other p {
-      font-size: 0.94rem;
-      color: #4b445f;
-      margin-bottom: 0;
+    .checks li.ok { color: #15803d; font-weight: 600; }
+    .checks li.no { color: #b91c1c; font-weight: 500; opacity: 0.85; }
+
+    .btn-wa {
+      display: inline-block;
+      width: fit-content;
+      background: #16a34a;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.93rem;
+      padding: 10px 18px;
+      border-radius: 10px;
     }
 
     /* Promociones */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px;
       margin-top: 12px;
     }
@@ -195,33 +205,12 @@
       background: #f5f3ff;
       border-color: #d8b4fe;
     }
-    .promo-box h3 {
-      font-size: 1.06rem;
-      color: #4c1d95;
-      margin-bottom: 4px;
-    }
-    .promo-box p {
-      font-size: 0.93rem;
-      color: #4b445f;
-      margin-bottom: 0;
-    }
-
-    .checks {
-      list-style: none;
-      margin-top: 2px;
-      font-size: 0.9rem;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .checks li.ok { color: #15803d; font-weight: 600; }
-    .checks li.no { color: #b91c1c; font-weight: 500; opacity: 0.85; }
-
+    .promo-box h3 { font-size: 1.05rem; color: #4c1d95; margin-bottom: 4px; }
+    .promo-box p { font-size: 0.93rem; color: #4b445f; margin-bottom: 0; }
     .price-row {
       display: flex;
       align-items: baseline;
       gap: 10px;
-      margin-top: 6px;
       padding-top: 10px;
       border-top: 1px dashed #d8b4fe;
     }
@@ -236,29 +225,7 @@
       margin-top: 6px;
     }
 
-    .contact-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
-    .btn-wa {
-      display: inline-block;
-      background: #16a34a;
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.93rem;
-      padding: 10px 16px;
-      border-radius: 10px;
-    }
-    .btn-mail {
-      display: inline-block;
-      background: #2563eb;
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.93rem;
-      padding: 10px 16px;
-      border-radius: 10px;
-    }
-
-    /* Barra del botón y contador de 30s */
+    /* Barra de navegación */
     .actions-bar {
       display: flex;
       justify-content: space-between;
@@ -279,9 +246,7 @@
       font-size: 0.96rem;
       cursor: pointer;
       box-shadow: 0 6px 16px rgba(91, 33, 182, 0.28);
-      transition: transform 0.15s ease;
     }
-    .btn-next:hover { transform: translateY(-2px); }
     .btn-back {
       background: #f5f3ff;
       color: #5b21b6;
@@ -292,11 +257,7 @@
       font-size: 0.92rem;
       cursor: pointer;
     }
-    .timer-text {
-      color: #6d28d9;
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
+    .timer-text { color: #6d28d9; font-size: 0.88rem; font-weight: 600; }
 
     @keyframes slideInTop {
       from { opacity: 0; transform: translateY(-36px); }
@@ -322,13 +283,11 @@
       <h1>Bienvenido a la página oficial de <span>Mandrake PC</span></h1>
     </header>
 
-    <!-- PANTALLA 1: BIENVENIDA Y QUIÉNES SOMOS -->
+    <!-- PANTALLA 1: BIENVENIDA -->
     <div class="page active" id="page-1">
       <section class="card">
         <h2>¿Quiénes somos?</h2>
-        <p>
-          Hola, desde el equipo de <strong>Mandrake PC</strong> te damos la bienvenida a nuestra página web.
-        </p>
+        <p>Hola, desde el equipo de <strong>Mandrake PC</strong> te damos la bienvenida a nuestra página web.</p>
         <p>
           Somos un servicio técnico que nació hace <strong>2 años en Villa Mercedes</strong> con un objetivo claro:
           ofrecer soluciones reales, honestas y a precios justos frente a la falta de respuestas técnicas claras
@@ -342,7 +301,6 @@
           <strong>Modalidad de atención:</strong> Actualmente no contamos con un local físico; atendemos desde
           nuestro domicilio con coordinación previa, además de asistencia remota y visitas a domicilio.
         </div>
-
         <div class="actions-bar">
           <span class="timer-text" id="countdown-text">Avanzando en 30s...</span>
           <button class="btn-next" onclick="irAPagina(2)">Opciones de servicio →</button>
@@ -350,11 +308,11 @@
       </section>
     </div>
 
-    <!-- PANTALLA 2: 5 OPCIONES DE SERVICIO DESPLEGABLES -->
+    <!-- PANTALLA 2: OPCIONES DESPLEGABLES -->
     <div class="page" id="page-2">
       <section class="card">
         <h2>Opciones de servicio</h2>
-        <p class="lead">Tocá cualquier opción para desplegar la modalidad habilitada y contactarnos directo:</p>
+        <p class="lead">Tocá una opción para desplegar los detalles y contactarnos por WhatsApp:</p>
 
         <div class="services-list">
           <details class="service-item">
@@ -366,10 +324,7 @@
                 <li class="ok">✅ A tu domicilio</li>
                 <li class="ok">✅ En nuestro domicilio</li>
               </ul>
-              <div class="contact-buttons">
-                <a class="btn-wa" href="https://wa.me/5492657307734?text=Hola%20equipo%20de%20Mandrake%2C%20tengo%20una%20consulta%20t%C3%A9cnica." target="_blank" rel="noopener">💬 Consultar por WhatsApp</a>
-                <a class="btn-mail" href="mailto:mandrakesoluciones@gmail.com?subject=Consulta%20t%C3%A9cnica">✉️ mandrakesoluciones@gmail.com</a>
-              </div>
+              <a class="btn-wa" href="https://wa.me/5492657307734?text=Hola%20equipo%20de%20Mandrake%2C%20tengo%20una%20consulta." target="_blank" rel="noopener">💬 Consultar por WhatsApp</a>
             </div>
           </details>
 
@@ -382,10 +337,7 @@
                 <li class="ok">✅ A tu domicilio</li>
                 <li class="ok">✅ En nuestro domicilio</li>
               </ul>
-              <div class="contact-buttons">
-                <a class="btn-wa" href="https://wa.me/5492657307734?text=Hola%20equipo%20de%20Mandrake%2C%20quiero%20consultar%20por%20armado%20de%20PC%20o%20mantenimiento." target="_blank" rel="noopener">💬 Consultar por WhatsApp</a>
-                <a class="btn-mail" href="mailto:mandrakesoluciones@gmail.com?subject=Armado%20de%20PC%20o%20mantenimiento">✉️ mandrakesoluciones@gmail.com</a>
-              </div>
+              <a class="btn-wa" href="https://wa.me/5492657307734?text=Hola%20equipo%20de%20Mandrake%2C%20tengo%20una%20consulta." target="_blank" rel="noopener">💬 Consultar por WhatsApp</a>
             </div>
           </details>
 
@@ -398,10 +350,7 @@
                 <li class="ok">✅ A tu domicilio</li>
                 <li class="ok">✅ En nuestro domicilio</li>
               </ul>
-              <div class="contact-buttons">
-                <a class="btn-wa" href="https://wa.me/5492657307734?text=Hola%20equipo%20de%20Mandrake%2C%20quiero%20consultar%20por%20instalaci%C3%B3n%20o%20actualizaci%C3%B3n%20de%20SO%20o%20drivers." target="_blank" rel="noopener">💬 Consultar por WhatsApp</a>
-                <a class="btn-mail" href="mailto:mandrakesoluciones@gmail.com?subject=Instalaci%C3%B3n%20de%20SO%20o%20drivers">✉️ mandrakesoluciones@gmail.com</a>
-              </div>
+              <a class="btn-wa" href="https://wa.me/5492657307734?text=Hola%20equipo%20de%20Mandrake%2C%20tengo%20una%20consulta." target="_blank" rel="noopener">💬 Consultar por WhatsApp</a>
             </div>
           </details>
 
@@ -414,20 +363,14 @@
                 <li class="ok">✅ A tu domicilio</li>
                 <li class="ok">✅ En nuestro domicilio</li>
               </ul>
-              <div class="contact-buttons">
-                <a class="btn-wa" href="https://wa.me/5492657307734?text=Hola%20equipo%20de%20Mandrake%2C%20tengo%20una%20consulta%20sobre%20la%20seguridad%20de%20mi%20PC." target="_blank" rel="noopener">💬 Consultar por WhatsApp</a>
-                <a class="btn-mail" href="mailto:mandrakesoluciones@gmail.com?subject=Seguridad%20de%20mi%20PC">✉️ mandrakesoluciones@gmail.com</a>
-              </div>
+              <a class="btn-wa" href="https://wa.me/5492657307734?text=Hola%20equipo%20de%20Mandrake%2C%20tengo%20una%20consulta." target="_blank" rel="noopener">💬 Consultar por WhatsApp</a>
             </div>
           </details>
 
           <div class="service-other">
             <h3>5. ¿Otro tipo de consulta?</h3>
-            <p>¿Tenés algún otro problema o algo en específico? Contactanos directo:</p>
-            <div class="contact-buttons">
-              <a class="btn-wa" href="https://wa.me/5492657307734?text=Hola%20equipo%20de%20Mandrake%2C%20tengo%20una%20consulta%20en%20espec%C3%ADfico." target="_blank" rel="noopener">💬 WhatsApp: +54 9 2657 307734</a>
-              <a class="btn-mail" href="mailto:mandrakesoluciones@gmail.com?subject=Consulta%20general">✉️ mandrakesoluciones@gmail.com</a>
-            </div>
+            <p>¿Tenés algún otro problema o algo en específico? Escribinos directo:</p>
+            <a class="btn-wa" href="https://wa.me/5492657307734?text=Hola%20equipo%20de%20Mandrake%2C%20tengo%20una%20consulta." target="_blank" rel="noopener">💬 Consultar por WhatsApp</a>
           </div>
         </div>
 
@@ -477,9 +420,7 @@
           <div class="promo-box full-width">
             <h3>🎥 Asesoramiento para Streaming</h3>
             <p>Consejos de hardware, OBS y ajustes para transmitir sin tirones.</p>
-            <div class="contact-buttons">
-              <a class="btn-wa" href="https://wa.me/5492657307734?text=Hola%20equipo%20de%20Mandrake%2C%20quiero%20consultar%20por%20promos%20o%20asesoramiento%20de%20streaming." target="_blank" rel="noopener">Consultar por WhatsApp</a>
-            </div>
+            <a class="btn-wa" href="https://wa.me/5492657307734?text=Hola%20equipo%20de%20Mandrake%2C%20tengo%20una%20consulta." target="_blank" rel="noopener">💬 Consultar por WhatsApp</a>
           </div>
         </div>
         <div class="actions-bar">
