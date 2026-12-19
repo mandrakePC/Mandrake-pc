@@ -63,7 +63,7 @@
     }
 
     /* Pantallas deslizables */
-    .page { display: none; width: 100%; max-width: 760px; }
+    .page { display: none; width: 100%; max-width: 900px; }
     .page.active {
       display: block;
       animation: slideInPage 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -97,6 +97,89 @@
       border-radius: 10px;
       color: #4c1d95;
       font-size: 0.95rem;
+    }
+
+    /* Servicios y promociones */
+    .lead { color: #4b445f; font-size: 0.98rem; margin-bottom: 18px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .service-box, .promo-box {
+      background: #faf9ff;
+      border: 1px solid #e9e4ff;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .service-box.full-width, .promo-box.full-width {
+      grid-column: 1 / -1;
+      background: #f5f3ff;
+      border-color: #d8b4fe;
+    }
+    .service-box h3, .promo-box h3 {
+      font-size: 1.06rem;
+      color: #4c1d95;
+      margin-bottom: 4px;
+    }
+    .service-box p, .promo-box p {
+      font-size: 0.93rem;
+      color: #4b445f;
+      margin-bottom: 0;
+    }
+    .checks {
+      list-style: none;
+      margin-top: 6px;
+      font-size: 0.89rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .checks li.ok { color: #15803d; font-weight: 600; }
+    .checks li.no { color: #b91c1c; font-weight: 500; opacity: 0.85; }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-top: 6px;
+      padding-top: 10px;
+      border-top: 1px dashed #d8b4fe;
+    }
+    .price-new { font-size: 1.38rem; font-weight: 800; color: #15803d; }
+    .price-old { font-size: 0.96rem; color: #b91c1c; text-decoration: line-through; font-weight: 600; }
+    .disclaimer {
+      font-size: 0.81rem !important;
+      color: #6b7280 !important;
+      background: #f3f4f6;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-top: 6px;
+    }
+    .contact-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .btn-wa {
+      display: inline-block;
+      background: #16a34a;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.93rem;
+      padding: 10px 16px;
+      border-radius: 10px;
+    }
+    .btn-mail {
+      display: inline-block;
+      background: #2563eb;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.93rem;
+      padding: 10px 16px;
+      border-radius: 10px;
     }
 
     /* Barra del botón y contador de 30s */
@@ -186,20 +269,124 @@
 
         <div class="actions-bar">
           <span class="timer-text" id="countdown-text">Avanzando en 30s...</span>
-          <button class="btn-next" onclick="irAServicios()">Opciones de servicio →</button>
+          <button class="btn-next" onclick="irAPagina(2)">Opciones de servicio →</button>
         </div>
       </section>
     </div>
 
-    <!-- PANTALLA 2: OPCIONES DE SERVICIO -->
+    <!-- PANTALLA 2: 5 OPCIONES DE SERVICIO -->
     <div class="page" id="page-2">
       <section class="card">
         <h2>Opciones de servicio</h2>
-        <p>
-          Acá vamos a agregar todos los servicios, mantenimientos, instalaciones, soporte remoto y asesoramiento personalizado de <strong>Mandrake PC</strong>.
-        </p>
+        <p class="lead">Elegí el tipo de consulta que necesitás y fijate la modalidad habilitada:</p>
+        <div class="grid">
+          <div class="service-box">
+            <div>
+              <h3>1. Consulta técnica</h3>
+              <p>Asesoramiento general, dudas de rendimiento, fallas o presupuesto.</p>
+            </div>
+            <ul class="checks">
+              <li class="ok">✅ Soporte remoto</li>
+              <li class="ok">✅ A tu domicilio</li>
+              <li class="ok">✅ En nuestro domicilio</li>
+            </ul>
+          </div>
+          <div class="service-box">
+            <div>
+              <h3>2. Armado de PC o mantenimiento</h3>
+              <p>Armado a medida, limpieza interna, pasta térmica y revisión.</p>
+            </div>
+            <ul class="checks">
+              <li class="no">❌ Soporte remoto</li>
+              <li class="ok">✅ A tu domicilio</li>
+              <li class="ok">✅ En nuestro domicilio</li>
+            </ul>
+          </div>
+          <div class="service-box">
+            <div>
+              <h3>3. Instalación o actualización de SO / drivers</h3>
+              <p>Windows 10, 11 o optimizados, controladores y puesta a punto.</p>
+            </div>
+            <ul class="checks">
+              <li class="no">❌ Soporte remoto</li>
+              <li class="ok">✅ A tu domicilio</li>
+              <li class="ok">✅ En nuestro domicilio</li>
+            </ul>
+          </div>
+          <div class="service-box">
+            <div>
+              <h3>4. Seguridad de mi PC</h3>
+              <p>Análisis profundo, detección y eliminación de virus o amenazas.</p>
+            </div>
+            <ul class="checks">
+              <li class="no">❌ Soporte remoto</li>
+              <li class="ok">✅ A tu domicilio</li>
+              <li class="ok">✅ En nuestro domicilio</li>
+            </ul>
+          </div>
+          <div class="service-box full-width">
+            <h3>5. ¿Otro tipo de consulta?</h3>
+            <p>¿Tenés algún otro problema o algo en específico? Contactanos directo:</p>
+            <div class="contact-buttons">
+              <a class="btn-wa" href="https://wa.me/5492657307734?text=Hola%20Mandrake%20PC%2C%20tengo%20una%20consulta." target="_blank" rel="noopener">💬 WhatsApp: +54 9 2657 307734</a>
+              <a class="btn-mail" href="mailto:mandrakesoluciones@gmail.com">✉️ mandrakesoluciones@gmail.com</a>
+            </div>
+          </div>
+        </div>
         <div class="actions-bar">
-          <button class="btn-back" onclick="volverAInicio()">← Volver al inicio</button>
+          <button class="btn-back" onclick="irAPagina(1)">← Volver al inicio</button>
+          <button class="btn-next" onclick="irAPagina(3)">Promociones y Especiales →</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- PANTALLA 3: PROMOCIONES Y STREAMING -->
+    <div class="page" id="page-3">
+      <section class="card">
+        <h2>Promociones y servicios especiales</h2>
+        <div class="grid">
+          <div class="promo-box">
+            <div>
+              <h3>Promoción por Nuevo Cliente</h3>
+              <p>2 equipos para limpieza: el segundo con <strong>62,5% de descuento</strong>.</p>
+            </div>
+            <div class="price-row">
+              <span class="price-new">$11.000</span>
+              <span class="price-old">Antes $16.000</span>
+            </div>
+          </div>
+          <div class="promo-box">
+            <div>
+              <h3>Promoción Gamer</h3>
+              <p>Windows 10/11 (u optimizado) + limpieza + pasta térmica + optimización + <strong>3 juegos gratis</strong>.</p>
+              <p class="disclaimer">Los 3 juegos se revisan en entorno virtual y antivirus; lo que instales aparte corre por tu cuenta.</p>
+            </div>
+            <div class="price-row">
+              <span class="price-new">$20.000</span>
+              <span class="price-old">Antes $25.000</span>
+            </div>
+          </div>
+          <div class="promo-box">
+            <div>
+              <h3>Promoción para Editores</h3>
+              <p>Limpieza + Windows 10/11 + Office activado + Adobe (Photoshop, After Effects; otros a consultar).</p>
+            </div>
+            <div class="price-row">
+              <span class="price-new">$18.000</span>
+              <span class="price-old">Antes $22.000</span>
+            </div>
+          </div>
+          <div class="promo-box full-width">
+            <h3>🎥 Asesoramiento para Streaming</h3>
+            <p>Consejos de hardware, OBS y ajustes para transmitir sin tirones.</p>
+            <div class="contact-buttons">
+              <a class="btn-wa" href="https://wa.me/5492657307734?text=Hola%20Mandrake%20PC%2C%20quiero%20consultar%20por%20promos%20o%20streaming." target="_blank" rel="noopener">Consultar por WhatsApp</a>
+            </div>
+          </div>
+        </div>
+        <div class="actions-bar">
+          <button class="btn-back" onclick="irAPagina(2)">← Volver a Servicios</button>
+          <button class="btn-next" onclick="irAPagina(1)">Volver al inicio</button>
         </div>
       </section>
     </div>
@@ -212,27 +399,16 @@
   <script>
     let segundos = 30;
     const texto = document.getElementById('countdown-text');
-
     const reloj = setInterval(() => {
       segundos--;
-      if (segundos > 0) {
-        texto.textContent = `Avanzando en ${segundos}s...`;
-      } else {
-        irAServicios();
-      }
+      if (segundos > 0) texto.textContent = `Avanzando en ${segundos}s...`;
+      else irAPagina(2);
     }, 1000);
-
-    function irAServicios() {
+    function irAPagina(num) {
       clearInterval(reloj);
-      document.getElementById('page-1').classList.remove('active');
-      document.getElementById('page-2').classList.add('active');
-    }
-
-    function volverAInicio() {
-      clearInterval(reloj);
-      texto.textContent = 'Pausado (tocá el botón cuando quieras)';
-      document.getElementById('page-2').classList.remove('active');
-      document.getElementById('page-1').classList.add('active');
+      if (texto) texto.textContent = 'Pausado (tocá el botón cuando quieras)';
+      document.querySelectorAll('.page').forEach((p, idx) => p.classList.toggle('active', idx + 1 === num));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   </script>
 </body>
