@@ -874,15 +874,9 @@
                   </button>
                   <div class="service-panel">
                     <div class="service-body">
-                      <div class="product-card">
-                        <div class="product-info">
-                          <p>Discos para repuestos o para trabajo liviano. Consultar disponibilidad y valor por WhatsApp.</p>
-                          <a class="btn-wa" href="https://wa.me/5492657307734?text=Hola%20equipo%20de%20Mandrake%2C%20tengo%20una%20consulta." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
-                        </div>
-                        <div class="product-photo-slot" style="padding:0; border:none;">
-                          <img src="producto1.jpg" alt="Discos en stock" style="width:100%; height:100%; object-fit:cover; display:block;" />
-                        </div>
-                      </div>
+                      <img src="producto1.jpg" alt="Discos en stock" class="product-photo-slot" style="object-fit: cover; padding: 0; border: none;" />
+                      <p>Discos para repuestos o para trabajo liviano. Consultar disponibilidad y valor por WhatsApp.</p>
+                      <a class="btn-wa" href="https://wa.me/5492657307734?text=Hola%20equipo%20de%20Mandrake%2C%20tengo%20una%20consulta." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
                     </div>
                   </div>
                 </div>
@@ -893,9 +887,7 @@
                     <p>Incluye la instalación gratis.</p>
                     <div class="price-row"><span class="price-new">$55.000</span></div>
                   </div>
-                  <div class="product-photo-slot" style="padding:0; border:none;">
-                    <img src="producto2.jpg" alt="Ryzen 3 3200G con disipador" style="width:100%; height:100%; object-fit:cover; display:block;" />
-                  </div>
+                  <img src="producto2.jpg" alt="Ryzen 3 3200G con disipador" class="product-photo-slot" style="object-fit: cover; padding: 0; border: none;" />
                 </div>
               </div>
             </div>
@@ -1184,11 +1176,11 @@
 
     function escHtml(str) {
       return String(str ?? '')
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"')
-        .replace(/'/g, ''');
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     function renderTicketPantalla(data) {
