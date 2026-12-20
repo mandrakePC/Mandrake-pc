@@ -560,7 +560,7 @@
       html { scroll-behavior: auto; }
     }
 
-    footer { text-align: center; padding: 18px 20px 28px; color: rgba(243, 232, 255, 0.82); font-size: 0.88rem; animation: slideInPage 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both; }
+    footer { text-align: center; padding: 18px 20px 28px; color: rgba(243, 232, 255, 0.82); font-size: 0.88rem; animation: slideInPage 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both; user-select: none; }
   </style>
 </head>
 <body>
@@ -576,7 +576,6 @@
       <button class="tab-btn" type="button" onclick="irAPagina(2)">Servicios</button>
       <button class="tab-btn" type="button" onclick="irAPagina(3)">Promos</button>
       <button class="tab-btn" type="button" onclick="irAPagina(4)">Turnos</button>
-      <button class="tab-btn" type="button" onclick="irAPagina(6)">Admin</button>
     </nav>
 
     <!-- PANTALLA 1: BIENVENIDA -->
@@ -809,7 +808,7 @@
       </section>
     </div>
 
-    <!-- PANTALLA 5: PANTALLA ESPECIAL DEL TICKET (SOLO ACCESIBLE TRAS GENERAR O VALIDAR) -->
+    <!-- PANTALLA 5: PANTALLA ESPECIAL DEL TICKET -->
     <div class="page" id="page-5">
       <section class="card" id="ticket-screen">
         <span class="catalog-status">Comprobante de turno</span>
@@ -825,7 +824,7 @@
       </section>
     </div>
 
-    <!-- PANTALLA 6: PANEL ADMIN (PROTEGIDO CON CLAVE EN APPS SCRIPT) -->
+    <!-- PANTALLA 6: PANEL ADMIN OCULTO -->
     <div class="page" id="page-6">
       <section class="card">
         <span class="catalog-status">Administración</span>
@@ -1005,7 +1004,7 @@
     </a>
   </div>
 
-  <footer>
+  <footer id="site-footer">
     Mandrake PC — Servicio técnico informático en Villa Mercedes, San Luis
   </footer>
 
@@ -1016,13 +1015,14 @@
     let ticketAutorizado = null;
     let adminItemsCache = [];
     let adminKeyCache = '';
+    let footerClicks = 0;
 
     let segundos = 30;
     const texto = document.getElementById('countdown-text');
     const reloj = setInterval(() => {
       segundos--;
       if (segundos > 0) {
-        if (texto) texto.textContent = `Avanzando en ${segundos}s...`;
+        if (texto) texto.textContent = 'Avanzando en ' + segundos + 's...';
       } else {
         irAPagina(2);
       }
@@ -1040,9 +1040,10 @@
       if (catalog) catalog.classList.remove('open');
 
       document.querySelectorAll('.page').forEach((p, idx) => p.classList.toggle('active', idx + 1 === num));
-      const tabIndexMap = { 1: 0, 2: 1, 3: 2, 4: 3, 5: 3, 6: 4 };
+      const tabIndexMap = { 1: 0, 2: 1, 3: 2, 4: 3, 5: 3, 6: -1 };
+      const activeTab = tabIndexMap[num];
       document.querySelectorAll('.tab-btn').forEach((b, idx) => {
-        const active = idx === tabIndexMap[num];
+        const active = idx === activeTab;
         b.classList.toggle('active', active);
         if (active) b.setAttribute('aria-current', 'page');
         else b.removeAttribute('aria-current');
@@ -1131,6 +1132,27 @@
       btn._copyTimer = setTimeout(() => { btn.classList.remove('copied'); btn.textContent = labelOriginal; }, 1800);
     }
 
+    /* --- ACCESO OCULTO AL ADMIN (#admin, Ctrl+Alt+A o 5 toques en el footer) --- */
+    function checkAdminHash() {
+      if (window.location.hash === '#admin') {
+        irAPagina(6);
+      }
+    }
+    window.addEventListener('hashchange', checkAdminHash);
+    window.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.altKey && e.key.toLowerCase() === 'a') {
+        irAPagina(6);
+      }
+    });
+    document.getElementById('site-footer').addEventListener('click', () => {
+      footerClicks++;
+      if (footerClicks >= 5) {
+        footerClicks = 0;
+        irAPagina(6);
+      }
+    });
+    checkAdminHash();
+
     /* --- BACKEND GOOGLE SHEETS (APPS SCRIPT) --- */
     async function postSheet(payload) {
       const res = await fetch(APPS_SCRIPT_URL, {
@@ -1141,11 +1163,20 @@
       return await res.json();
     }
 
-    function setFeedback(id, msg, type = '') {
+    function setFeedback(id, msg, type) {
       const el = document.getElementById(id);
       if (!el) return;
       el.textContent = msg;
       el.className = 'msg-feedback' + (type ? ' ' + type : '');
+    }
+
+    function escHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"')
+        .replace(/'/g, ''');
     }
 
     function renderTicketPantalla(data) {
@@ -1155,24 +1186,23 @@
 
       const estadoActual = ESTADOS_TICKET.includes(data.estado) ? data.estado : 'Enviado';
       const stepsHtml = ESTADOS_TICKET.map((st) =>
-        `<div class="step-pill ${st === estadoActual ? 'active' : ''}">${st}</div>`
+        '<div class="step-pill ' + (st === estadoActual ? 'active' : '') + '">' + st + '</div>'
       ).join('');
 
-      const waMsg = encodeURIComponent(`Hola Mandrake PC, generé el turno ${data.ticket} a nombre de ${data.nombre}.`);
+      const waMsg = encodeURIComponent('Hola Mandrake PC, generé el turno ' + data.ticket + ' a nombre de ' + data.nombre + '.');
 
-      box.innerHTML = `
-        <div class="ticket-top">
-          <div class="ticket-code">Ticket ${escHtml(data.ticket)}</div>
-          <span class="catalog-status" style="margin-bottom:0;">${escHtml(estadoActual)}</span>
-        </div>
-        <div class="status-stepper">${stepsHtml}</div>
-        <div class="ticket-meta">
-          <div><span>Cliente</span><strong>${escHtml(data.nombre)}</strong></div>
-          <div><span>Fecha</span><strong>${escHtml(data.fecha || 'Recién generado')}</strong></div>
-          <div><span>Trabajo solicitado</span><strong>${escHtml(data.detalle)}</strong></div>
-        </div>
-        <a class="btn-wa" href="https://wa.me/5492657307734?text=${waMsg}" target="_blank" rel="noopener noreferrer">Avisar por WhatsApp</a>
-      `;
+      box.innerHTML =
+        '<div class="ticket-top">' +
+          '<div class="ticket-code">Ticket ' + escHtml(data.ticket) + '</div>' +
+          '<span class="catalog-status" style="margin-bottom:0;">' + escHtml(estadoActual) + '</span>' +
+        '</div>' +
+        '<div class="status-stepper">' + stepsHtml + '</div>' +
+        '<div class="ticket-meta">' +
+          '<div><span>Cliente</span><strong>' + escHtml(data.nombre) + '</strong></div>' +
+          '<div><span>Fecha</span><strong>' + escHtml(data.fecha || 'Recién generado') + '</strong></div>' +
+          '<div><span>Trabajo solicitado</span><strong>' + escHtml(data.detalle) + '</strong></div>' +
+        '</div>' +
+        '<a class="btn-wa" href="https://wa.me/5492657307734?text=' + waMsg + '" target="_blank" rel="noopener noreferrer">Avisar por WhatsApp</a>';
       irAPagina(5);
     }
 
@@ -1243,7 +1273,7 @@
         adminKeyCache = key;
         adminItemsCache = res.items || [];
         document.getElementById('admin-panel-content').style.display = 'block';
-        setFeedback('admin-feedback', `Turnos cargados: ${adminItemsCache.length}`, 'ok');
+        setFeedback('admin-feedback', 'Turnos cargados: ' + adminItemsCache.length, 'ok');
         renderAdminLista();
       } catch (_) {
         setFeedback('admin-feedback', 'Error al conectar con el panel.', 'err');
@@ -1263,48 +1293,42 @@
       lista.innerHTML = items.map((item) => {
         const celLimpio = String(item.celular || '').replace(/\D/g, '');
         const options = ESTADOS_TICKET.map((st) =>
-          `<option value="${st}" ${item.estado === st ? 'selected' : ''}>${st}</option>`
+          '<option value="' + st + '" ' + (item.estado === st ? 'selected' : '') + '>' + st + '</option>'
         ).join('');
 
-        return `
-          <div class="admin-item">
-            <div class="admin-item-head">
-              <strong>${escHtml(item.ticket)} — ${escHtml(item.nombre)}</strong>
-              <span class="catalog-status" style="margin-bottom:0;">${escHtml(item.estado)}</span>
-            </div>
-            <p style="margin-bottom:0;"><strong>Celular:</strong> ${escHtml(item.celular)} · <strong>Fecha:</strong> ${escHtml(item.fecha)}</p>
-            <p style="margin-bottom:0;">${escHtml(item.detalle)}</p>
-            <div class="admin-item-actions">
-              <select onchange="cambiarEstadoAdmin('${escHtml(item.ticket)}', this.value)" style="background:rgba(16,14,26,0.85);border:1px solid var(--border);border-radius:10px;padding:7px 10px;color:#fff;font-family:inherit;">
-                ${options}
-              </select>
-              ${celLimpio ? `<a class="btn-wa" style="padding:7px 12px;font-size:0.84rem;" href="https://wa.me/${celLimpio}" target="_blank" rel="noopener noreferrer">WhatsApp cliente</a>` : ''}
-            </div>
-          </div>
-        `;
+        return (
+          '<div class="admin-item">' +
+            '<div class="admin-item-head">' +
+              '<strong>' + escHtml(item.ticket) + ' — ' + escHtml(item.nombre) + '</strong>' +
+              '<span class="catalog-status" style="margin-bottom:0;">' + escHtml(item.estado) + '</span>' +
+            '</div>' +
+            '<p style="margin-bottom:0;"><strong>Celular:</strong> ' + escHtml(item.celular) + ' · <strong>Fecha:</strong> ' + escHtml(item.fecha) + '</p>' +
+            '<p style="margin-bottom:0;">' + escHtml(item.detalle) + '</p>' +
+            '<div class="admin-item-actions">' +
+              '<select onchange="cambiarEstadoAdmin(\'' + escHtml(item.ticket) + '\', this.value)" style="background:rgba(16,14,26,0.85);border:1px solid var(--border);border-radius:10px;padding:7px 10px;color:#fff;font-family:inherit;">' +
+                options +
+              '</select>' +
+              (celLimpio ? '<a class="btn-wa" style="padding:7px 12px;font-size:0.84rem;" href="https://wa.me/' + celLimpio + '" target="_blank" rel="noopener noreferrer">WhatsApp cliente</a>' : '') +
+            '</div>' +
+          '</div>'
+        );
       }).join('');
     }
 
     async function cambiarEstadoAdmin(ticket, estado) {
-      setFeedback('admin-feedback', `Actualizando ${ticket}...`);
+      setFeedback('admin-feedback', 'Actualizando ' + ticket + '...');
       try {
         const res = await postSheet({ action: 'admin_update', key: adminKeyCache, ticket, estado });
         if (!res.ok) {
           setFeedback('admin-feedback', res.error || 'No se pudo actualizar.', 'err');
           return;
         }
-        adminItemsCache = adminItemsCache.map((it) => it.ticket === ticket ? { ...it, estado } : it);
+        adminItemsCache = adminItemsCache.map((it) => it.ticket === ticket ? Object.assign({}, it, { estado }) : it);
         renderAdminLista();
-        setFeedback('admin-feedback', `${ticket} actualizado a "${estado}".`, 'ok');
+        setFeedback('admin-feedback', ticket + ' actualizado a "' + estado + '".', 'ok');
       } catch (_) {
         setFeedback('admin-feedback', 'Error al actualizar el estado.', 'err');
       }
-    }
-
-    function escHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, (m) => ({
-        '&': '&', '<': '<', '>': '>', '"': '"', "'": '''
-      }[m]));
     }
 
     /* --- ASISTENTE DE SOPORTE --- */
