@@ -580,7 +580,7 @@
       transform: translateY(-2px);
     }
 
-    /* Ventana del chat de soporte */
+    /* Ventana del chat de soporte con apertura/cierre smooth */
     .support-drawer {
       position: fixed;
       left: 18px;
@@ -588,7 +588,7 @@
       z-index: 50;
       width: min(370px, calc(100vw - 36px));
       max-height: min(520px, calc(100dvh - 110px));
-      display: none;
+      display: flex;
       flex-direction: column;
       background: rgba(18, 15, 30, 0.95);
       backdrop-filter: blur(18px);
@@ -597,10 +597,20 @@
       border-radius: 18px;
       box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
       overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(18px) scale(0.96);
+      transform-origin: bottom left;
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.28s ease;
     }
     .support-drawer.open {
-      display: flex;
-      animation: slideInPage 0.24s ease both;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
     }
     .support-header {
       display: flex;
@@ -647,6 +657,7 @@
       border-radius: 13px;
       font-size: 0.89rem;
       line-height: 1.5;
+      animation: chatBubbleIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .chat-msg.bot {
       background: rgba(45, 40, 64, 0.78);
@@ -682,6 +693,7 @@
       flex-direction: column;
       gap: 7px;
       margin-top: 2px;
+      animation: chatBubbleIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .chat-opt-btn {
       width: 100%;
@@ -716,6 +728,29 @@
       border-radius: 10px;
     }
     .chat-wa-link:hover { background: var(--wa-hover); }
+
+    /* Indicador "escribiendo..." */
+    .typing-bubble {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      width: fit-content;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: rgba(45, 40, 64, 0.78);
+      border: 1px solid var(--border);
+      animation: chatBubbleIn 0.2s ease both;
+    }
+    .typing-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #e9d5ff;
+      opacity: 0.35;
+      animation: typingPulse 1.15s infinite ease-in-out;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.32s; }
 
     /* Stack flotante: Instagram arriba de WhatsApp */
     .contact-fab-stack {
@@ -755,6 +790,14 @@
     @keyframes slideInPage {
       from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes chatBubbleIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes typingPulse {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.35; }
+      30% { transform: translateY(-4px); opacity: 1; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1400,6 +1443,7 @@
     };
 
     let soporteInicializado = false;
+    let soporteTimer = null;
 
     function toggleSoporte(forzarEstado) {
       const drawer = document.getElementById('support-drawer');
@@ -1415,6 +1459,8 @@
     }
 
     function reiniciarSoporte() {
+      clearTimeout(soporteTimer);
+      soporteTimer = null;
       const body = document.getElementById('support-body');
       if (body) body.innerHTML = '';
       renderPasoSoporte('inicio');
@@ -1425,7 +1471,9 @@
       const paso = SUPPORT_FLOW[key];
       if (!body || !paso) return;
 
+      clearTimeout(soporteTimer);
       body.querySelectorAll('.chat-options').forEach((el) => el.remove());
+      body.querySelectorAll('.typing-bubble').forEach((el) => el.remove());
 
       if (userLabel) {
         const userBubble = document.createElement('div');
@@ -1434,55 +1482,68 @@
         body.appendChild(userBubble);
       }
 
-      const botBubble = document.createElement('div');
-      botBubble.className = 'chat-msg bot';
-      const p = document.createElement('div');
-      p.textContent = paso.bot;
-      botBubble.appendChild(p);
-
-      if (paso.items && paso.items.length) {
-        const ul = document.createElement('ul');
-        ul.className = 'chat-list';
-        paso.items.forEach((txt) => {
-          const li = document.createElement('li');
-          li.textContent = txt;
-          ul.appendChild(li);
-        });
-        botBubble.appendChild(ul);
-      }
-
-      if (key !== 'inicio' && key !== 'presupuesto' && key !== 'duda_frecuente') {
-        const closing = document.createElement('div');
-        closing.className = 'chat-closing';
-        closing.textContent = CIERRE_SOPORTE;
-        botBubble.appendChild(closing);
-
-        const wa = document.createElement('a');
-        wa.className = 'chat-wa-link';
-        wa.target = '_blank';
-        wa.rel = 'noopener noreferrer';
-        wa.href = WA_BASE + encodeURIComponent(paso.waText || 'Hola equipo de Mandrake, tengo una consulta.');
-        wa.textContent = 'Contactar por WhatsApp';
-        botBubble.appendChild(wa);
-      }
-
-      body.appendChild(botBubble);
-
-      if (paso.options && paso.options.length) {
-        const optsWrap = document.createElement('div');
-        optsWrap.className = 'chat-options';
-        paso.options.forEach((opt) => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'chat-opt-btn';
-          b.textContent = opt.label;
-          b.onclick = () => renderPasoSoporte(opt.next, opt.label);
-          optsWrap.appendChild(b);
-        });
-        body.appendChild(optsWrap);
-      }
-
+      const typing = document.createElement('div');
+      typing.className = 'typing-bubble';
+      typing.setAttribute('aria-label', 'Mandrake PC está escribiendo');
+      typing.innerHTML = '<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>';
+      body.appendChild(typing);
       body.scrollTop = body.scrollHeight;
+
+      const delay = key === 'inicio' ? 750 : 1050;
+
+      soporteTimer = setTimeout(() => {
+        typing.remove();
+
+        const botBubble = document.createElement('div');
+        botBubble.className = 'chat-msg bot';
+        const p = document.createElement('div');
+        p.textContent = paso.bot;
+        botBubble.appendChild(p);
+
+        if (paso.items && paso.items.length) {
+          const ul = document.createElement('ul');
+          ul.className = 'chat-list';
+          paso.items.forEach((txt) => {
+            const li = document.createElement('li');
+            li.textContent = txt;
+            ul.appendChild(li);
+          });
+          botBubble.appendChild(ul);
+        }
+
+        if (key !== 'inicio' && key !== 'presupuesto' && key !== 'duda_frecuente') {
+          const closing = document.createElement('div');
+          closing.className = 'chat-closing';
+          closing.textContent = CIERRE_SOPORTE;
+          botBubble.appendChild(closing);
+
+          const wa = document.createElement('a');
+          wa.className = 'chat-wa-link';
+          wa.target = '_blank';
+          wa.rel = 'noopener noreferrer';
+          wa.href = WA_BASE + encodeURIComponent(paso.waText || 'Hola equipo de Mandrake, tengo una consulta.');
+          wa.textContent = 'Contactar por WhatsApp';
+          botBubble.appendChild(wa);
+        }
+
+        body.appendChild(botBubble);
+
+        if (paso.options && paso.options.length) {
+          const optsWrap = document.createElement('div');
+          optsWrap.className = 'chat-options';
+          paso.options.forEach((opt) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'chat-opt-btn';
+            b.textContent = opt.label;
+            b.onclick = () => renderPasoSoporte(opt.next, opt.label);
+            optsWrap.appendChild(b);
+          });
+          body.appendChild(optsWrap);
+        }
+
+        body.scrollTop = body.scrollHeight;
+      }, delay);
     }
   </script>
 </body>
