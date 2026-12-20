@@ -40,7 +40,6 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -63,14 +62,8 @@
       overflow-x: hidden;
     }
 
-    @media (min-width: 900px) {
-      body { background-attachment: fixed; }
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--accent-bright);
-      outline-offset: 3px;
-    }
+    @media (min-width: 900px) { body { background-attachment: fixed; } }
+    :focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 3px; }
 
     main {
       flex: 1;
@@ -122,11 +115,7 @@
       background-clip: text;
       color: transparent;
     }
-    .welcome-sub {
-      margin-top: 8px;
-      font-size: 0.96rem;
-      color: var(--text-muted);
-    }
+    .welcome-sub { margin-top: 8px; font-size: 0.96rem; color: var(--text-muted); }
 
     .top-tabs {
       display: flex;
@@ -163,10 +152,7 @@
     }
 
     .page { display: none; width: 100%; max-width: 840px; }
-    .page.active {
-      display: block;
-      animation: slideInPage 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
-    }
+    .page.active { display: block; animation: slideInPage 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both; }
 
     .card {
       width: 100%;
@@ -179,17 +165,8 @@
       box-shadow: 0 22px 52px rgba(0, 0, 0, 0.48);
       animation: cardPopIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    .card h2 {
-      font-size: clamp(1.3rem, 2.8vw, 1.6rem);
-      color: #ffffff;
-      margin-bottom: 12px;
-      letter-spacing: -0.015em;
-    }
-    .card p {
-      color: var(--text-muted);
-      font-size: 1rem;
-      margin-bottom: 13px;
-    }
+    .card h2 { font-size: clamp(1.3rem, 2.8vw, 1.6rem); color: #ffffff; margin-bottom: 12px; letter-spacing: -0.015em; }
+    .card p { color: var(--text-muted); font-size: 1rem; margin-bottom: 13px; }
     .card p:last-of-type { margin-bottom: 0; }
 
     .note {
@@ -201,15 +178,9 @@
       color: #f3e8ff;
       font-size: 0.94rem;
     }
-
     .lead { color: var(--text-muted); font-size: 0.97rem; margin-bottom: 14px; }
 
-    .copy-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
-    }
+    .copy-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
     .btn-copy, .btn-ig-inline {
       background: rgba(18, 15, 28, 0.65);
       border: 1px solid var(--border);
@@ -226,23 +197,10 @@
       gap: 8px;
       transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
     }
-    .btn-copy:hover, .btn-ig-inline:hover {
-      background: rgba(68, 44, 118, 0.72);
-      border-color: var(--border-accent);
-      transform: translateY(-1px);
-    }
-    .btn-copy.copied {
-      background: rgba(22, 163, 74, 0.88);
-      border-color: rgba(134, 239, 172, 0.75);
-      color: #ffffff;
-    }
+    .btn-copy:hover, .btn-ig-inline:hover { background: rgba(68, 44, 118, 0.72); border-color: var(--border-accent); transform: translateY(-1px); }
+    .btn-copy.copied { background: rgba(22, 163, 74, 0.88); border-color: rgba(134, 239, 172, 0.75); color: #ffffff; }
 
-    .services-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 10px;
-    }
+    .services-list { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
     .service-item {
       width: 100%;
       background: rgba(45, 40, 64, 0.46);
@@ -251,11 +209,7 @@
       overflow: hidden;
       transition: background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
     }
-    .service-item.open {
-      background: var(--glass-strong);
-      border-color: var(--border-accent);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
-    }
+    .service-item.open { background: var(--glass-strong); border-color: var(--border-accent); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42); }
     .service-trigger {
       width: 100%;
       background: transparent;
@@ -272,11 +226,7 @@
       color: #ffffff;
       text-align: left;
     }
-    .service-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .service-title { display: flex; align-items: center; gap: 10px; }
     .service-num {
       display: inline-flex;
       align-items: center;
@@ -291,37 +241,14 @@
       font-weight: 800;
       flex-shrink: 0;
     }
-    .arrow {
-      font-size: 0.82rem;
-      color: var(--accent-bright);
-      transition: transform 0.3s ease;
-      flex-shrink: 0;
-    }
+    .arrow { font-size: 0.82rem; color: var(--accent-bright); transition: transform 0.3s ease; flex-shrink: 0; }
     .service-item.open .arrow { transform: rotate(180deg); }
-
-    .service-panel {
-      max-height: 0;
-      overflow: hidden;
-      opacity: 0;
-      transition: max-height 0.38s ease, opacity 0.3s ease;
-    }
+    .service-panel { max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.38s ease, opacity 0.3s ease; }
     .service-item.open .service-panel { opacity: 1; }
-
-    .service-body {
-      padding: 14px 20px 18px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.18);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .service-body { padding: 14px 20px 18px; border-top: 1px dashed rgba(255, 255, 255, 0.18); display: flex; flex-direction: column; gap: 10px; }
     .service-body p { font-size: 0.94rem; color: var(--text-muted); margin-bottom: 0; }
 
-    .sublist {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .sublist { list-style: none; display: flex; flex-direction: column; gap: 8px; }
     .sublist li {
       display: flex;
       justify-content: space-between;
@@ -335,16 +262,8 @@
       font-size: 0.92rem;
       color: var(--text);
     }
-    .price-tag {
-      color: #4ade80;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .price-note {
-      color: #e9d5ff;
-      font-weight: 600;
-      font-size: 0.86rem;
-    }
+    .price-tag { color: #4ade80; font-weight: 700; white-space: nowrap; }
+    .price-note { color: #e9d5ff; font-weight: 600; font-size: 0.86rem; }
 
     .product-card {
       display: grid;
@@ -356,16 +275,8 @@
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border-accent);
     }
-    .product-info h4 {
-      font-size: 1rem;
-      color: #ffffff;
-      margin-bottom: 4px;
-    }
-    .product-info p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 8px !important;
-    }
+    .product-info h4 { font-size: 1rem; color: #ffffff; margin-bottom: 4px; }
+    .product-info p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 8px !important; }
     .product-photo-slot {
       width: 100%;
       aspect-ratio: 4 / 3;
@@ -381,16 +292,7 @@
       color: var(--text-muted);
       overflow: hidden;
     }
-    .product-photo-slot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    @media (max-width: 560px) {
-      .product-card { grid-template-columns: 1fr; }
-      .product-photo-slot { max-width: 240px; }
-    }
+    @media (max-width: 560px) { .product-card { grid-template-columns: 1fr; } .product-photo-slot { max-width: 240px; } }
 
     .service-other {
       width: 100%;
@@ -405,31 +307,11 @@
     .service-other h3 { font-size: 1.05rem; color: #f3e8ff; }
     .service-other p { font-size: 0.94rem; color: var(--text-muted); margin-bottom: 0; }
 
-    .rules-box {
-      margin-top: 16px;
-      padding: 15px 18px;
-      border-radius: 14px;
-      background: rgba(18, 15, 28, 0.62);
-      border: 1px solid var(--border);
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
+    .rules-box { margin-top: 16px; padding: 15px 18px; border-radius: 14px; background: rgba(18, 15, 28, 0.62); border: 1px solid var(--border); font-size: 0.9rem; color: var(--text-muted); }
     .rules-box strong { color: #e9d5ff; }
-    .rules-box ul {
-      list-style: none;
-      margin-top: 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
+    .rules-box ul { list-style: none; margin-top: 6px; display: flex; flex-direction: column; gap: 5px; }
 
-    .checks {
-      list-style: none;
-      font-size: 0.92rem;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
+    .checks { list-style: none; font-size: 0.92rem; display: flex; flex-direction: column; gap: 4px; }
     .checks li.ok { color: var(--ok); font-weight: 600; }
     .checks li.no { color: var(--no); font-weight: 500; opacity: 0.92; }
 
@@ -450,12 +332,7 @@
     }
     .btn-wa:hover { background: var(--wa-hover); transform: translateY(-1px); }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
-      gap: 16px;
-      margin-top: 12px;
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 16px; margin-top: 12px; }
     .promo-box {
       background: rgba(22, 19, 34, 0.62);
       border: 1px solid var(--border);
@@ -467,45 +344,16 @@
       gap: 12px;
       transition: border-color 0.25s ease, transform 0.2s ease;
     }
-    .promo-box:hover {
-      border-color: var(--border-accent);
-      transform: translateY(-2px);
-    }
-    .promo-box.full-width {
-      grid-column: 1 / -1;
-      border-color: var(--border-accent);
-    }
+    .promo-box:hover { border-color: var(--border-accent); transform: translateY(-2px); }
+    .promo-box.full-width { grid-column: 1 / -1; border-color: var(--border-accent); }
     .promo-box h3 { font-size: 1.06rem; color: #f3e8ff; margin-bottom: 5px; }
     .promo-box p { font-size: 0.93rem; color: var(--text-muted); margin-bottom: 0; }
-    .price-row {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed rgba(216, 180, 254, 0.35);
-    }
+    .price-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; padding-top: 10px; border-top: 1px dashed rgba(216, 180, 254, 0.35); }
     .price-new { font-size: 1.42rem; font-weight: 800; color: #4ade80; }
     .price-old { font-size: 0.95rem; color: #f87171; text-decoration: line-through; font-weight: 600; }
-    .disclaimer {
-      font-size: 0.81rem !important;
-      color: rgba(226, 232, 240, 0.86) !important;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 9px 11px;
-      border-radius: 9px;
-      margin-top: 8px;
-    }
+    .disclaimer { font-size: 0.81rem !important; color: rgba(226, 232, 240, 0.86) !important; background: rgba(255, 255, 255, 0.08); padding: 9px 11px; border-radius: 9px; margin-top: 8px; }
 
-    .actions-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-    }
+    .actions-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border); }
     .btn-next, .btn-catalog {
       background: linear-gradient(135deg, var(--accent) 0%, #5b21b6 100%);
       color: #ffffff;
@@ -519,28 +367,11 @@
       transition: transform 0.15s ease, filter 0.2s ease;
     }
     .btn-next:hover, .btn-catalog:hover { transform: translateY(-2px); filter: brightness(1.06); }
-
-    .btn-back {
-      background: rgba(255, 255, 255, 0.1);
-      color: #f3e8ff;
-      border: 1px solid var(--border);
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: background 0.2s ease;
-    }
+    .btn-back { background: rgba(255, 255, 255, 0.1); color: #f3e8ff; border: 1px solid var(--border); padding: 10px 18px; border-radius: 12px; font-weight: 600; font-size: 0.92rem; cursor: pointer; transition: background 0.2s ease; }
     .btn-back:hover { background: rgba(255, 255, 255, 0.16); }
     .timer-text { color: #e9d5ff; font-size: 0.88rem; font-weight: 600; }
 
-    /* Catálogo inferior desplegado al cerrar promociones */
-    #catalog-section {
-      display: none;
-      width: 100%;
-      max-width: 840px;
-      animation: slideInPage 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
+    #catalog-section { display: none; width: 100%; max-width: 840px; animation: slideInPage 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
     #catalog-section.open { display: block; }
     .catalog-status {
       display: inline-block;
@@ -556,7 +387,86 @@
       margin-bottom: 12px;
     }
 
-    /* Botón flotante Soporte (esquina inferior izquierda) */
+    /* Turnos, Ticket y Admin */
+    .form-grid { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 0.9rem; font-weight: 700; color: #f3e8ff; }
+    .field input, .field textarea, .field select {
+      width: 100%;
+      background: rgba(16, 14, 26, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    .field textarea { min-height: 110px; resize: vertical; }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--accent-bright); outline: none; }
+
+    .consult-box {
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: 16px;
+      background: rgba(18, 15, 28, 0.65);
+      border: 1px solid var(--border);
+    }
+    .consult-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; margin-top: 10px; }
+    @media (max-width: 640px) { .consult-row { grid-template-columns: 1fr; } }
+
+    .ticket-card-box {
+      margin-top: 14px;
+      padding: 20px;
+      border-radius: 16px;
+      background: rgba(18, 15, 28, 0.78);
+      border: 1px solid var(--border-accent);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ticket-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .ticket-code { font-size: 1.5rem; font-weight: 800; color: #e9d5ff; letter-spacing: 0.04em; }
+    .ticket-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; font-size: 0.92rem; }
+    .ticket-meta div { padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .ticket-meta span { display: block; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 2px; }
+
+    .status-stepper { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 6px; }
+    @media (max-width: 600px) { .status-stepper { grid-template-columns: 1fr; } }
+    .step-pill {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .step-pill.active {
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.36), rgba(22, 163, 74, 0.28));
+      border-color: #4ade80;
+      color: #ffffff;
+    }
+
+    .admin-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 14px 0; }
+    .admin-list { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+    .admin-item {
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(18, 15, 28, 0.72);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .admin-item-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .admin-item-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .msg-feedback { margin-top: 10px; font-size: 0.9rem; font-weight: 600; color: #e9d5ff; }
+    .msg-feedback.err { color: var(--no); }
+    .msg-feedback.ok { color: var(--ok); }
+
+    /* Botón flotante Soporte */
     .support-fab {
       position: fixed;
       left: 18px;
@@ -578,12 +488,9 @@
       transition: transform 0.18s ease, background 0.2s ease;
       animation: slideInFab 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
     }
-    .support-fab:hover {
-      background: #f3e8ff;
-      transform: translateY(-2px);
-    }
+    .support-fab:hover { background: #f3e8ff; transform: translateY(-2px); }
 
-    /* Ventana del chat de soporte con apertura/cierre smooth */
+    /* Ventana chat soporte smooth */
     .support-drawer {
       position: fixed;
       left: 18px;
@@ -603,233 +510,57 @@
       opacity: 0;
       transform: translateY(20px) scale(0.95);
       transform-origin: bottom left;
-      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .support-drawer.opening,
-    .support-drawer.open {
-      display: flex;
-    }
-    .support-drawer.open {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-    .support-drawer.closing {
-      display: flex;
-      opacity: 0;
-      transform: translateY(16px) scale(0.96);
-    }
-    .support-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 13px 16px;
-      background: linear-gradient(135deg, rgba(147, 51, 234, 0.35), rgba(44, 27, 84, 0.7));
-      border-bottom: 1px solid var(--border);
-    }
-    .support-header strong {
-      font-size: 0.95rem;
-      color: #ffffff;
-      display: block;
-    }
-    .support-header span {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-    .support-actions {
-      display: flex;
-      gap: 6px;
-    }
-    .support-icon-btn {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid var(--border);
-      color: #ffffff;
-      border-radius: 8px;
-      padding: 4px 9px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .support-drawer.opening, .support-drawer.open { display: flex; }
+    .support-drawer.open { opacity: 1; transform: translateY(0) scale(1); }
+    .support-drawer.closing { display: flex; opacity: 0; transform: translateY(16px) scale(0.96); }
+
+    .support-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 16px; background: linear-gradient(135deg, rgba(147, 51, 234, 0.35), rgba(44, 27, 84, 0.7)); border-bottom: 1px solid var(--border); }
+    .support-header strong { font-size: 0.95rem; color: #ffffff; display: block; }
+    .support-header span { font-size: 0.78rem; color: var(--text-muted); }
+    .support-actions { display: flex; gap: 6px; }
+    .support-icon-btn { background: rgba(255, 255, 255, 0.12); border: 1px solid var(--border); color: #ffffff; border-radius: 8px; padding: 4px 9px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
     .support-icon-btn:hover { background: rgba(255, 255, 255, 0.22); }
-    .support-body {
-      padding: 14px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .chat-msg {
-      padding: 11px 13px;
-      border-radius: 13px;
-      font-size: 0.89rem;
-      line-height: 1.5;
-      animation: chatBubbleIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .chat-msg.bot {
-      background: rgba(45, 40, 64, 0.78);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-    .chat-msg.user {
-      background: linear-gradient(135deg, var(--accent) 0%, #5b21b6 100%);
-      color: #ffffff;
-      align-self: flex-end;
-      max-width: 88%;
-      font-weight: 600;
-    }
-    .chat-list {
-      margin: 8px 0 0;
-      padding-left: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      font-size: 0.85rem;
-      color: #f3e8ff;
-    }
-    .chat-closing {
-      margin-top: 10px;
-      padding-top: 9px;
-      border-top: 1px dashed rgba(216, 180, 254, 0.35);
-      font-size: 0.84rem;
-      color: #e9d5ff;
-      font-weight: 600;
-    }
-    .chat-options {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      margin-top: 2px;
-      animation: chatBubbleIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .chat-opt-btn {
-      width: 100%;
-      text-align: left;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(216, 180, 254, 0.35);
-      color: #f6f4ff;
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 9px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: background 0.18s ease, border-color 0.18s ease;
-    }
-    .chat-opt-btn:hover {
-      background: rgba(147, 51, 234, 0.35);
-      border-color: var(--accent-bright);
-    }
-    .chat-wa-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 8px;
-      width: 100%;
-      background: var(--wa);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.86rem;
-      padding: 9px 12px;
-      border-radius: 10px;
-    }
+    .support-body { padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+
+    .chat-msg { padding: 11px 13px; border-radius: 13px; font-size: 0.89rem; line-height: 1.5; animation: chatBubbleIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .chat-msg.bot { background: rgba(45, 40, 64, 0.78); border: 1px solid var(--border); color: var(--text); }
+    .chat-msg.user { background: linear-gradient(135deg, var(--accent) 0%, #5b21b6 100%); color: #ffffff; align-self: flex-end; max-width: 88%; font-weight: 600; }
+    .chat-list { margin: 8px 0 0; padding-left: 16px; display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: #f3e8ff; }
+    .chat-closing { margin-top: 10px; padding-top: 9px; border-top: 1px dashed rgba(216, 180, 254, 0.35); font-size: 0.84rem; color: #e9d5ff; font-weight: 600; }
+    .chat-options { display: flex; flex-direction: column; gap: 7px; margin-top: 2px; animation: chatBubbleIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .chat-opt-btn { width: 100%; text-align: left; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(216, 180, 254, 0.35); color: #f6f4ff; font-family: inherit; font-size: 0.85rem; font-weight: 600; padding: 9px 12px; border-radius: 10px; cursor: pointer; transition: background 0.18s ease, border-color 0.18s ease; }
+    .chat-opt-btn:hover { background: rgba(147, 51, 234, 0.35); border-color: var(--accent-bright); }
+    .chat-wa-link { display: inline-flex; align-items: center; justify-content: center; margin-top: 8px; width: 100%; background: var(--wa); color: #ffffff; text-decoration: none; font-weight: 700; font-size: 0.86rem; padding: 9px 12px; border-radius: 10px; }
     .chat-wa-link:hover { background: var(--wa-hover); }
 
-    /* Indicador "escribiendo..." con onda secuencial 1 -> 2 -> 3 */
-    .typing-bubble {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      width: fit-content;
-      padding: 12px 16px;
-      border-radius: 13px;
-      background: rgba(45, 40, 64, 0.78);
-      border: 1px solid var(--border);
-      animation: chatBubbleIn 0.2s ease both;
-    }
-    .typing-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #e9d5ff;
-      transform: scale(0.8);
-      opacity: 0.45;
-      will-change: transform, opacity;
-      animation: typingWave 1.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-    }
+    .typing-bubble { display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 12px 16px; border-radius: 13px; background: rgba(45, 40, 64, 0.78); border: 1px solid var(--border); animation: chatBubbleIn 0.2s ease both; }
+    .typing-dot { width: 7px; height: 7px; border-radius: 50%; background: #e9d5ff; transform: scale(0.8); opacity: 0.45; will-change: transform, opacity; animation: typingWave 1.2s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
     .typing-dot:nth-child(2) { animation-delay: 0.4s; }
     .typing-dot:nth-child(3) { animation-delay: 0.8s; }
 
-    /* Stack flotante: Instagram arriba de WhatsApp */
-    .contact-fab-stack {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 40;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 10px;
-      animation: slideInFab 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both;
-    }
-    .fab-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 11px 16px;
-      border-radius: 999px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      transition: transform 0.18s ease, background 0.2s ease;
-    }
+    .contact-fab-stack { position: fixed; right: 18px; bottom: 18px; z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; animation: slideInFab 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both; }
+    .fab-btn { display: inline-flex; align-items: center; gap: 8px; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 0.9rem; padding: 11px 16px; border-radius: 999px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.22); transition: transform 0.18s ease, background 0.2s ease; }
     .fab-btn:hover { transform: translateY(-2px); }
     .fab-ig { background: var(--ig); }
     .fab-ig:hover { background: var(--ig-hover); }
     .fab-wa { background: var(--wa); }
     .fab-wa:hover { background: var(--wa-hover); }
 
-    @keyframes slideInTop {
-      from { opacity: 0; transform: translateY(-22px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes slideInPage {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes cardPopIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.99); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    @keyframes slideInFab {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes chatBubbleIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes typingWave {
-      0%, 66.6%, 100% { transform: scale(0.78); opacity: 0.42; }
-      33.3% { transform: scale(1.42); opacity: 1; }
-    }
+    @keyframes slideInTop { from { opacity: 0; transform: translateY(-22px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideInPage { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes cardPopIn { from { opacity: 0; transform: translateY(10px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes slideInFab { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes chatBubbleIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes typingWave { 0%, 66.6%, 100% { transform: scale(0.78); opacity: 0.42; } 33.3% { transform: scale(1.42); opacity: 1; } }
 
     @media (prefers-reduced-motion: reduce) {
       .typing-dot { animation: none; transform: scale(1); opacity: 0.85; }
       html { scroll-behavior: auto; }
     }
 
-    footer {
-      text-align: center;
-      padding: 18px 20px 28px;
-      color: rgba(243, 232, 255, 0.82);
-      font-size: 0.88rem;
-      animation: slideInPage 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
-    }
+    footer { text-align: center; padding: 18px 20px 28px; color: rgba(243, 232, 255, 0.82); font-size: 0.88rem; animation: slideInPage 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both; }
   </style>
 </head>
 <body>
@@ -844,6 +575,8 @@
       <button class="tab-btn active" type="button" aria-current="page" onclick="irAPagina(1)">Inicio</button>
       <button class="tab-btn" type="button" onclick="irAPagina(2)">Servicios</button>
       <button class="tab-btn" type="button" onclick="irAPagina(3)">Promos</button>
+      <button class="tab-btn" type="button" onclick="irAPagina(4)">Turnos</button>
+      <button class="tab-btn" type="button" onclick="irAPagina(6)">Admin</button>
     </nav>
 
     <!-- PANTALLA 1: BIENVENIDA -->
@@ -1037,14 +770,96 @@
       </section>
     </div>
 
-    <!-- CATÁLOGO INFERIOR (SE ABRE AL CERRAR PROMOCIONES) -->
+    <!-- PANTALLA 4: SOLICITAR TURNO + CONSULTA -->
+    <div class="page" id="page-4">
+      <section class="card">
+        <h2>Solicitar turno</h2>
+        <p class="lead">Completá tus datos para generar tu ticket y ver el estado de tu solicitud en una pantalla privada.</p>
+
+        <form class="form-grid" id="turno-form" onsubmit="crearTurno(event)">
+          <div class="field">
+            <label for="turno-nombre">Nombre</label>
+            <input id="turno-nombre" name="nombre" type="text" required placeholder="Ej. Lucas Fernández" />
+          </div>
+          <div class="field">
+            <label for="turno-celular">Número de celular</label>
+            <input id="turno-celular" name="celular" type="tel" required placeholder="Ej. 2657 123456" />
+          </div>
+          <div class="field">
+            <label for="turno-detalle">Qué se debe hacer en tu equipo</label>
+            <textarea id="turno-detalle" name="detalle" required placeholder="Ej. Limpieza, cambio de pasta térmica y revisión de lentitud."></textarea>
+          </div>
+          <div class="actions-bar" style="border-top:none; padding-top:4px; margin-top:4px;">
+            <button class="btn-back" type="button" onclick="irAPagina(1)">Volver al inicio</button>
+            <button class="btn-next" type="submit" id="btn-crear-turno">Generar ticket</button>
+          </div>
+          <div class="msg-feedback" id="turno-feedback" aria-live="polite"></div>
+        </form>
+
+        <div class="consult-box">
+          <h3>¿Ya sacaste turno? Consultá tu ticket</h3>
+          <p class="lead" style="margin-bottom:6px;">Ingresá tu código de ticket y los últimos 4 dígitos de tu celular.</p>
+          <div class="consult-row">
+            <input id="consulta-ticket" type="text" placeholder="Ej. MPC-001" style="background:rgba(16,14,26,0.72);border:1px solid var(--border);border-radius:12px;padding:11px 13px;color:#fff;font-family:inherit;" />
+            <input id="consulta-ult4" type="text" maxlength="4" inputmode="numeric" placeholder="Últimos 4 dígitos" style="background:rgba(16,14,26,0.72);border:1px solid var(--border);border-radius:12px;padding:11px 13px;color:#fff;font-family:inherit;" />
+            <button class="btn-back" type="button" onclick="consultarTicket()">Ver ticket</button>
+          </div>
+          <div class="msg-feedback" id="consulta-feedback" aria-live="polite"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PANTALLA 5: PANTALLA ESPECIAL DEL TICKET (SOLO ACCESIBLE TRAS GENERAR O VALIDAR) -->
+    <div class="page" id="page-5">
+      <section class="card" id="ticket-screen">
+        <span class="catalog-status">Comprobante de turno</span>
+        <h2>Estado de tu ticket</h2>
+        <p class="lead">Guardá este código para revisar actualizaciones cuando quieras.</p>
+
+        <div class="ticket-card-box" id="ticket-render"></div>
+
+        <div class="actions-bar">
+          <button class="btn-back" type="button" onclick="irAPagina(4)">Sacar otro turno</button>
+          <button class="btn-back" type="button" onclick="irAPagina(1)">Volver al inicio</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- PANTALLA 6: PANEL ADMIN (PROTEGIDO CON CLAVE EN APPS SCRIPT) -->
+    <div class="page" id="page-6">
+      <section class="card">
+        <span class="catalog-status">Administración</span>
+        <h2>Panel de turnos — Mandrake PC</h2>
+        <p class="lead">Ingresá tu clave de administrador para ver todos los tickets y actualizar estados.</p>
+
+        <div class="consult-row" style="grid-template-columns: 1fr auto;">
+          <input id="admin-key-input" type="password" placeholder="Clave de admin" style="background:rgba(16,14,26,0.72);border:1px solid var(--border);border-radius:12px;padding:11px 13px;color:#fff;font-family:inherit;" />
+          <button class="btn-next" type="button" onclick="cargarAdminTurnos()">Entrar</button>
+        </div>
+        <div class="msg-feedback" id="admin-feedback" aria-live="polite"></div>
+
+        <div id="admin-panel-content" style="display:none;">
+          <div class="admin-toolbar">
+            <select id="admin-filtro" onchange="renderAdminLista()" style="background:rgba(16,14,26,0.85);border:1px solid var(--border);border-radius:10px;padding:9px 12px;color:#fff;font-family:inherit;">
+              <option value="TODOS">Todos los estados</option>
+              <option value="Enviado">Enviado</option>
+              <option value="Pendiente de respuesta">Pendiente de respuesta</option>
+              <option value="Respuesta confirmada">Respuesta confirmada</option>
+            </select>
+            <button class="btn-back" type="button" onclick="cargarAdminTurnos()">Actualizar lista</button>
+          </div>
+          <div class="admin-list" id="admin-lista"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- CATÁLOGO INFERIOR -->
     <section class="card" id="catalog-section" aria-live="polite">
       <span class="catalog-status">Catálogo</span>
       <h2>Catálogo de servicio y productos</h2>
       <p class="lead">Elegí entre productos en venta o precios actuales. Tocá cada categoría para desplegar los detalles.</p>
 
       <div class="services-list">
-        <!-- 1. PRODUCTOS EN VENTA -->
         <div class="service-item">
           <button class="service-trigger" type="button" aria-expanded="false" onclick="toggleServicio(this)">
             <span class="service-title"><span class="service-num">1</span>Productos en venta</span>
@@ -1070,20 +885,15 @@
                   <div class="product-info">
                     <h4>Ryzen 3 3200G con disipador</h4>
                     <p>Incluye la instalación gratis.</p>
-                    <div class="price-row">
-                      <span class="price-new">$55.000</span>
-                    </div>
+                    <div class="price-row"><span class="price-new">$55.000</span></div>
                   </div>
-                  <div class="product-photo-slot" aria-label="Espacio reservado para imagen de Ryzen 3 3200G con disipador">
-                    Imagen pendiente
-                  </div>
+                  <div class="product-photo-slot">Imagen pendiente</div>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- 2. PRECIOS ACTUALES -->
         <div class="service-item">
           <button class="service-trigger" type="button" aria-expanded="false" onclick="toggleServicio(this)">
             <span class="service-title"><span class="service-num">2</span>Precios actuales</span>
@@ -1161,7 +971,7 @@
     </section>
   </main>
 
-  <!-- BOTÓN SOPORTE (ESQUINA INFERIOR IZQUIERDA) -->
+  <!-- BOTÓN SOPORTE -->
   <button class="support-fab" type="button" aria-expanded="false" aria-controls="support-drawer" onclick="toggleSoporte()">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="#090611" aria-hidden="true">
       <circle cx="12" cy="8" r="4" />
@@ -1186,11 +996,11 @@
   </aside>
 
   <div class="contact-fab-stack" aria-label="Canales de contacto directo">
-    <a class="fab-btn fab-ig" href="https://www.instagram.com/mandrake_pc/?hl=es-la" target="_blank" rel="noopener noreferrer" aria-label="Ir al perfil de Instagram de Mandrake PC">
+    <a class="fab-btn fab-ig" href="https://www.instagram.com/mandrake_pc/?hl=es-la" target="_blank" rel="noopener noreferrer">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
       Instagram
     </a>
-    <a class="fab-btn fab-wa" href="https://wa.me/5492657307734?text=Hola%20equipo%20de%20Mandrake%2C%20tengo%20una%20consulta." target="_blank" rel="noopener noreferrer" aria-label="Consultar a Mandrake PC por WhatsApp">
+    <a class="fab-btn fab-wa" href="https://wa.me/5492657307734?text=Hola%20equipo%20de%20Mandrake%2C%20tengo%20una%20consulta." target="_blank" rel="noopener noreferrer">
       WhatsApp
     </a>
   </div>
@@ -1200,6 +1010,13 @@
   </footer>
 
   <script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz-mkHMcIuWfDzBl9y6EZw4s2xE0NaPZZrO3_TtE8MiA8HYchQMOnavTvy4zsqkLHDF/exec';
+    const ESTADOS_TICKET = ['Enviado', 'Pendiente de respuesta', 'Respuesta confirmada'];
+
+    let ticketAutorizado = null;
+    let adminItemsCache = [];
+    let adminKeyCache = '';
+
     let segundos = 30;
     const texto = document.getElementById('countdown-text');
     const reloj = setInterval(() => {
@@ -1214,12 +1031,18 @@
     function irAPagina(num) {
       clearInterval(reloj);
       if (texto) texto.textContent = 'Navegación manual activa';
+
+      if (num === 5 && !ticketAutorizado) {
+        num = 4;
+      }
+
       const catalog = document.getElementById('catalog-section');
       if (catalog) catalog.classList.remove('open');
 
       document.querySelectorAll('.page').forEach((p, idx) => p.classList.toggle('active', idx + 1 === num));
+      const tabIndexMap = { 1: 0, 2: 1, 3: 2, 4: 3, 5: 3, 6: 4 };
       document.querySelectorAll('.tab-btn').forEach((b, idx) => {
-        const active = idx + 1 === num;
+        const active = idx === tabIndexMap[num];
         b.classList.toggle('active', active);
         if (active) b.setAttribute('aria-current', 'page');
         else b.removeAttribute('aria-current');
@@ -1231,10 +1054,7 @@
       clearInterval(reloj);
       if (texto) texto.textContent = 'Navegación manual activa';
       document.querySelectorAll('.page').forEach((p) => p.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach((b) => {
-        b.classList.remove('active');
-        b.removeAttribute('aria-current');
-      });
+      document.querySelectorAll('.tab-btn').forEach((b) => { b.classList.remove('active'); b.removeAttribute('aria-current'); });
       const catalog = document.getElementById('catalog-section');
       if (catalog) {
         catalog.classList.add('open');
@@ -1285,9 +1105,7 @@
 
     function copiarTexto(valor, btn, labelOriginal) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(valor)
-          .then(() => mostrarCopiado(btn, labelOriginal))
-          .catch(() => copiarFallback(valor, btn, labelOriginal));
+        navigator.clipboard.writeText(valor).then(() => mostrarCopiado(btn, labelOriginal)).catch(() => copiarFallback(valor, btn, labelOriginal));
       } else {
         copiarFallback(valor, btn, labelOriginal);
       }
@@ -1310,10 +1128,183 @@
       btn.classList.add('copied');
       btn.textContent = 'Copiado';
       clearTimeout(btn._copyTimer);
-      btn._copyTimer = setTimeout(() => {
-        btn.classList.remove('copied');
-        btn.textContent = labelOriginal;
-      }, 1800);
+      btn._copyTimer = setTimeout(() => { btn.classList.remove('copied'); btn.textContent = labelOriginal; }, 1800);
+    }
+
+    /* --- BACKEND GOOGLE SHEETS (APPS SCRIPT) --- */
+    async function postSheet(payload) {
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    function setFeedback(id, msg, type = '') {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = msg;
+      el.className = 'msg-feedback' + (type ? ' ' + type : '');
+    }
+
+    function renderTicketPantalla(data) {
+      ticketAutorizado = data;
+      const box = document.getElementById('ticket-render');
+      if (!box) return;
+
+      const estadoActual = ESTADOS_TICKET.includes(data.estado) ? data.estado : 'Enviado';
+      const stepsHtml = ESTADOS_TICKET.map((st) =>
+        `<div class="step-pill ${st === estadoActual ? 'active' : ''}">${st}</div>`
+      ).join('');
+
+      const waMsg = encodeURIComponent(`Hola Mandrake PC, generé el turno ${data.ticket} a nombre de ${data.nombre}.`);
+
+      box.innerHTML = `
+        <div class="ticket-top">
+          <div class="ticket-code">Ticket ${escHtml(data.ticket)}</div>
+          <span class="catalog-status" style="margin-bottom:0;">${escHtml(estadoActual)}</span>
+        </div>
+        <div class="status-stepper">${stepsHtml}</div>
+        <div class="ticket-meta">
+          <div><span>Cliente</span><strong>${escHtml(data.nombre)}</strong></div>
+          <div><span>Fecha</span><strong>${escHtml(data.fecha || 'Recién generado')}</strong></div>
+          <div><span>Trabajo solicitado</span><strong>${escHtml(data.detalle)}</strong></div>
+        </div>
+        <a class="btn-wa" href="https://wa.me/5492657307734?text=${waMsg}" target="_blank" rel="noopener noreferrer">Avisar por WhatsApp</a>
+      `;
+      irAPagina(5);
+    }
+
+    async function crearTurno(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-crear-turno');
+      const nombre = document.getElementById('turno-nombre').value.trim();
+      const celular = document.getElementById('turno-celular').value.trim();
+      const detalle = document.getElementById('turno-detalle').value.trim();
+
+      if (!nombre || !celular || !detalle) {
+        setFeedback('turno-feedback', 'Completá nombre, celular y qué hay que hacer.', 'err');
+        return;
+      }
+
+      btn.disabled = true;
+      setFeedback('turno-feedback', 'Generando ticket...');
+      try {
+        const res = await postSheet({ action: 'create', nombre, celular, detalle });
+        if (!res.ok) {
+          setFeedback('turno-feedback', res.error || 'No se pudo generar el turno.', 'err');
+          return;
+        }
+        document.getElementById('turno-form').reset();
+        setFeedback('turno-feedback', '');
+        renderTicketPantalla(res);
+      } catch (_) {
+        setFeedback('turno-feedback', 'Error de conexión con el servidor de turnos.', 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function consultarTicket() {
+      const ticket = document.getElementById('consulta-ticket').value.trim();
+      const ult4 = document.getElementById('consulta-ult4').value.trim();
+      if (!ticket || ult4.length < 4) {
+        setFeedback('consulta-feedback', 'Ingresá el código de ticket y los últimos 4 dígitos.', 'err');
+        return;
+      }
+      setFeedback('consulta-feedback', 'Buscando ticket...');
+      try {
+        const res = await postSheet({ action: 'status', ticket, ult4 });
+        if (!res.ok) {
+          setFeedback('consulta-feedback', res.error || 'Ticket no encontrado.', 'err');
+          return;
+        }
+        setFeedback('consulta-feedback', '');
+        renderTicketPantalla(res);
+      } catch (_) {
+        setFeedback('consulta-feedback', 'No se pudo consultar el ticket.', 'err');
+      }
+    }
+
+    async function cargarAdminTurnos() {
+      const key = document.getElementById('admin-key-input').value.trim() || adminKeyCache;
+      if (!key) {
+        setFeedback('admin-feedback', 'Ingresá la clave de admin.', 'err');
+        return;
+      }
+      setFeedback('admin-feedback', 'Cargando tickets...');
+      try {
+        const res = await postSheet({ action: 'admin_list', key });
+        if (!res.ok) {
+          setFeedback('admin-feedback', res.error || 'Clave incorrecta.', 'err');
+          return;
+        }
+        adminKeyCache = key;
+        adminItemsCache = res.items || [];
+        document.getElementById('admin-panel-content').style.display = 'block';
+        setFeedback('admin-feedback', `Turnos cargados: ${adminItemsCache.length}`, 'ok');
+        renderAdminLista();
+      } catch (_) {
+        setFeedback('admin-feedback', 'Error al conectar con el panel.', 'err');
+      }
+    }
+
+    function renderAdminLista() {
+      const filtro = document.getElementById('admin-filtro').value;
+      const lista = document.getElementById('admin-lista');
+      const items = filtro === 'TODOS' ? adminItemsCache : adminItemsCache.filter((i) => i.estado === filtro);
+
+      if (!items.length) {
+        lista.innerHTML = '<p class="lead">No hay tickets para este filtro.</p>';
+        return;
+      }
+
+      lista.innerHTML = items.map((item) => {
+        const celLimpio = String(item.celular || '').replace(/\D/g, '');
+        const options = ESTADOS_TICKET.map((st) =>
+          `<option value="${st}" ${item.estado === st ? 'selected' : ''}>${st}</option>`
+        ).join('');
+
+        return `
+          <div class="admin-item">
+            <div class="admin-item-head">
+              <strong>${escHtml(item.ticket)} — ${escHtml(item.nombre)}</strong>
+              <span class="catalog-status" style="margin-bottom:0;">${escHtml(item.estado)}</span>
+            </div>
+            <p style="margin-bottom:0;"><strong>Celular:</strong> ${escHtml(item.celular)} · <strong>Fecha:</strong> ${escHtml(item.fecha)}</p>
+            <p style="margin-bottom:0;">${escHtml(item.detalle)}</p>
+            <div class="admin-item-actions">
+              <select onchange="cambiarEstadoAdmin('${escHtml(item.ticket)}', this.value)" style="background:rgba(16,14,26,0.85);border:1px solid var(--border);border-radius:10px;padding:7px 10px;color:#fff;font-family:inherit;">
+                ${options}
+              </select>
+              ${celLimpio ? `<a class="btn-wa" style="padding:7px 12px;font-size:0.84rem;" href="https://wa.me/${celLimpio}" target="_blank" rel="noopener noreferrer">WhatsApp cliente</a>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function cambiarEstadoAdmin(ticket, estado) {
+      setFeedback('admin-feedback', `Actualizando ${ticket}...`);
+      try {
+        const res = await postSheet({ action: 'admin_update', key: adminKeyCache, ticket, estado });
+        if (!res.ok) {
+          setFeedback('admin-feedback', res.error || 'No se pudo actualizar.', 'err');
+          return;
+        }
+        adminItemsCache = adminItemsCache.map((it) => it.ticket === ticket ? { ...it, estado } : it);
+        renderAdminLista();
+        setFeedback('admin-feedback', `${ticket} actualizado a "${estado}".`, 'ok');
+      } catch (_) {
+        setFeedback('admin-feedback', 'Error al actualizar el estado.', 'err');
+      }
+    }
+
+    function escHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, (m) => ({
+        '&': '&', '<': '<', '>': '>', '"': '"', "'": '''
+      }[m]));
     }
 
     /* --- ASISTENTE DE SOPORTE --- */
@@ -1341,15 +1332,9 @@
       },
       pres_a: {
         bot: 'Presupuesto — A. Consulta técnica:',
-        items: [
-          'Consultas y asesoramiento: acordar por WhatsApp; se tasa en el momento.',
-          'Comprobación de errores de PC: según falla; se informa con fotos.'
-        ],
+        items: ['Consultas y asesoramiento: acordar por WhatsApp; se tasa en el momento.', 'Comprobación de errores de PC: según falla; se informa con fotos.'],
         waText: 'Hola equipo de Mandrake, quiero consultar por presupuesto de Consulta técnica.',
-        options: [
-          { label: 'Ver otras opciones de presupuesto', next: 'presupuesto' },
-          { label: 'Volver al inicio del chat', next: 'inicio' }
-        ]
+        options: [{ label: 'Ver otras opciones de presupuesto', next: 'presupuesto' }, { label: 'Volver al inicio del chat', next: 'inicio' }]
       },
       pres_b: {
         bot: 'Presupuesto — B. Armado de PC o mantenimiento:',
@@ -1362,10 +1347,7 @@
           'Agregación de componentes con mucho desarmado (ej. placa madre): $5.000'
         ],
         waText: 'Hola equipo de Mandrake, quiero consultar por presupuesto de Armado de PC o mantenimiento.',
-        options: [
-          { label: 'Ver otras opciones de presupuesto', next: 'presupuesto' },
-          { label: 'Volver al inicio del chat', next: 'inicio' }
-        ]
+        options: [{ label: 'Ver otras opciones de presupuesto', next: 'presupuesto' }, { label: 'Volver al inicio del chat', next: 'inicio' }]
       },
       pres_c: {
         bot: 'Presupuesto — C. Instalación o actualización de SO / drivers:',
@@ -1381,22 +1363,13 @@
           'Instalación de elemento (ej. impresora): $2.000'
         ],
         waText: 'Hola equipo de Mandrake, quiero consultar por presupuesto de Instalación de SO / drivers.',
-        options: [
-          { label: 'Ver otras opciones de presupuesto', next: 'presupuesto' },
-          { label: 'Volver al inicio del chat', next: 'inicio' }
-        ]
+        options: [{ label: 'Ver otras opciones de presupuesto', next: 'presupuesto' }, { label: 'Volver al inicio del chat', next: 'inicio' }]
       },
       pres_d: {
         bot: 'Presupuesto — D. Seguridad de mi PC:',
-        items: [
-          'Análisis de virus: depende completamente del virus.',
-          'Limpieza y mantenimiento completa con revisión de virus y optimización: $15.000'
-        ],
+        items: ['Análisis de virus: depende completamente del virus.', 'Limpieza y mantenimiento completa con revisión de virus y optimización: $15.000'],
         waText: 'Hola equipo de Mandrake, quiero consultar por Seguridad de mi PC.',
-        options: [
-          { label: 'Ver otras opciones de presupuesto', next: 'presupuesto' },
-          { label: 'Volver al inicio del chat', next: 'inicio' }
-        ]
+        options: [{ label: 'Ver otras opciones de presupuesto', next: 'presupuesto' }, { label: 'Volver al inicio del chat', next: 'inicio' }]
       },
       confiabilidad: {
         bot: 'Confiabilidad y turnos:',
@@ -1406,9 +1379,7 @@
           'Los turnos se coordinan por WhatsApp según disponibilidad y modalidad.'
         ],
         waText: 'Hola equipo de Mandrake, tengo dudas sobre turnos y modalidad de atención.',
-        options: [
-          { label: 'Volver al inicio del chat', next: 'inicio' }
-        ]
+        options: [{ label: 'Volver al inicio del chat', next: 'inicio' }]
       },
       duda_frecuente: {
         bot: '¿Qué querés revisar primero?',
@@ -1421,40 +1392,21 @@
       },
       df_promos: {
         bot: 'Promociones actuales:',
-        items: [
-          'Nuevo Cliente (2 limpiezas): $11.000 (antes $16.000)',
-          'Promoción Gamer: $20.000 (antes $25.000)',
-          'Promoción para Editores: $18.000 (antes $22.000)'
-        ],
+        items: ['Nuevo Cliente (2 limpiezas): $11.000 (antes $16.000)', 'Promoción Gamer: $20.000 (antes $25.000)', 'Promoción para Editores: $18.000 (antes $22.000)'],
         waText: 'Hola equipo de Mandrake, quiero consultar por las promociones.',
-        options: [
-          { label: 'Volver a la consulta', next: 'duda_frecuente' },
-          { label: 'Volver al inicio del chat', next: 'inicio' }
-        ]
+        options: [{ label: 'Volver a la consulta', next: 'duda_frecuente' }, { label: 'Volver al inicio del chat', next: 'inicio' }]
       },
       df_stock: {
         bot: 'Stock disponible:',
-        items: [
-          'Ryzen 3 3200G con disipador: $55.000 (incluye instalación gratis).',
-          'Discos en stock: para repuestos o trabajo liviano, consultar por WhatsApp.'
-        ],
+        items: ['Ryzen 3 3200G con disipador: $55.000 (incluye instalación gratis).', 'Discos en stock: para repuestos o trabajo liviano, consultar por WhatsApp.'],
         waText: 'Hola equipo de Mandrake, quiero consultar por productos en stock.',
-        options: [
-          { label: 'Volver a la consulta', next: 'duda_frecuente' },
-          { label: 'Volver al inicio del chat', next: 'inicio' }
-        ]
+        options: [{ label: 'Volver a la consulta', next: 'duda_frecuente' }, { label: 'Volver al inicio del chat', next: 'inicio' }]
       },
       df_revision: {
         bot: 'Revisión y presupuesto:',
-        items: [
-          'Primero revisamos el equipo para confirmar el estado real y el presupuesto final.',
-          'Si hace falta algún repuesto extra, te avisamos antes de avanzar.'
-        ],
+        items: ['Primero revisamos el equipo para confirmar el estado real y el presupuesto final.', 'Si hace falta algún repuesto extra, te avisamos antes de avanzar.'],
         waText: 'Hola equipo de Mandrake, quiero coordinar una revisión.',
-        options: [
-          { label: 'Volver a la consulta', next: 'duda_frecuente' },
-          { label: 'Volver al inicio del chat', next: 'inicio' }
-        ]
+        options: [{ label: 'Volver a la consulta', next: 'duda_frecuente' }, { label: 'Volver al inicio del chat', next: 'inicio' }]
       }
     };
 
@@ -1490,9 +1442,7 @@
       } else {
         drawer.classList.remove('open', 'opening');
         drawer.classList.add('closing');
-        soporteCloseTimer = setTimeout(() => {
-          drawer.classList.remove('closing');
-        }, 320);
+        soporteCloseTimer = setTimeout(() => { drawer.classList.remove('closing'); }, 320);
       }
     }
 
