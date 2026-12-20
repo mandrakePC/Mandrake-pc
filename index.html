@@ -344,7 +344,6 @@
       font-size: 0.86rem;
     }
 
-    /* Tarjeta de producto con espacio para imagen al costado */
     .product-card {
       display: grid;
       grid-template-columns: 1fr 148px;
@@ -554,6 +553,169 @@
       border-radius: 999px;
       margin-bottom: 12px;
     }
+
+    /* Botón flotante Soporte (esquina inferior izquierda) */
+    .support-fab {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      z-index: 45;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: #090611;
+      border: 1px solid rgba(9, 6, 17, 0.18);
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      transition: transform 0.18s ease, background 0.2s ease;
+    }
+    .support-fab:hover {
+      background: #f3e8ff;
+      transform: translateY(-2px);
+    }
+
+    /* Ventana del chat de soporte */
+    .support-drawer {
+      position: fixed;
+      left: 18px;
+      bottom: 74px;
+      z-index: 50;
+      width: min(370px, calc(100vw - 36px));
+      max-height: min(520px, calc(100dvh - 110px));
+      display: none;
+      flex-direction: column;
+      background: rgba(18, 15, 30, 0.95);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-accent);
+      border-radius: 18px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+    .support-drawer.open {
+      display: flex;
+      animation: slideInPage 0.24s ease both;
+    }
+    .support-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 16px;
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.35), rgba(44, 27, 84, 0.7));
+      border-bottom: 1px solid var(--border);
+    }
+    .support-header strong {
+      font-size: 0.95rem;
+      color: #ffffff;
+      display: block;
+    }
+    .support-header span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .support-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .support-icon-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--border);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .support-icon-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .support-body {
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .chat-msg {
+      padding: 11px 13px;
+      border-radius: 13px;
+      font-size: 0.89rem;
+      line-height: 1.5;
+    }
+    .chat-msg.bot {
+      background: rgba(45, 40, 64, 0.78);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .chat-msg.user {
+      background: linear-gradient(135deg, var(--accent) 0%, #5b21b6 100%);
+      color: #ffffff;
+      align-self: flex-end;
+      max-width: 88%;
+      font-weight: 600;
+    }
+    .chat-list {
+      margin: 8px 0 0;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.85rem;
+      color: #f3e8ff;
+    }
+    .chat-closing {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed rgba(216, 180, 254, 0.35);
+      font-size: 0.84rem;
+      color: #e9d5ff;
+      font-weight: 600;
+    }
+    .chat-options {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 2px;
+    }
+    .chat-opt-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(216, 180, 254, 0.35);
+      color: #f6f4ff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .chat-opt-btn:hover {
+      background: rgba(147, 51, 234, 0.35);
+      border-color: var(--accent-bright);
+    }
+    .chat-wa-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 8px;
+      width: 100%;
+      background: var(--wa);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 9px 12px;
+      border-radius: 10px;
+    }
+    .chat-wa-link:hover { background: var(--wa-hover); }
 
     /* Stack flotante: Instagram arriba de WhatsApp */
     .contact-fab-stack {
@@ -853,7 +1015,6 @@
                       <span class="price-new">$55.000</span>
                     </div>
                   </div>
-                  <!-- Espacio reservado para imagen: reemplazá el contenido por <img src="ryzen-3200g.jpg" alt="Ryzen 3 3200G con disipador"> -->
                   <div class="product-photo-slot" aria-label="Espacio reservado para imagen de Ryzen 3 3200G con disipador">
                     Imagen pendiente
                   </div>
@@ -872,7 +1033,6 @@
           <div class="service-panel">
             <div class="service-body">
               <div class="services-list">
-                <!-- Subcategoría A -->
                 <div class="service-item">
                   <button class="service-trigger" type="button" aria-expanded="false" onclick="toggleServicio(this)">
                     <span class="service-title">Instalación de Windows, drivers y programas</span>
@@ -895,7 +1055,6 @@
                   </div>
                 </div>
 
-                <!-- Subcategoría B -->
                 <div class="service-item">
                   <button class="service-trigger" type="button" aria-expanded="false" onclick="toggleServicio(this)">
                     <span class="service-title">Armado de PC y mantenimiento</span>
@@ -915,7 +1074,6 @@
                   </div>
                 </div>
 
-                <!-- Subcategoría C -->
                 <div class="service-item">
                   <button class="service-trigger" type="button" aria-expanded="false" onclick="toggleServicio(this)">
                     <span class="service-title">Categorías varias</span>
@@ -943,6 +1101,30 @@
       </div>
     </section>
   </main>
+
+  <!-- BOTÓN SOPORTE (ESQUINA INFERIOR IZQUIERDA) -->
+  <button class="support-fab" type="button" aria-expanded="false" aria-controls="support-drawer" onclick="toggleSoporte()">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="#090611" aria-hidden="true">
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 20c0-3.87 3.58-7 8-7s8 3.13 8 7H4z" />
+    </svg>
+    Soporte
+  </button>
+
+  <!-- VENTANA DE CHAT DE SOPORTE -->
+  <aside class="support-drawer" id="support-drawer" aria-label="Asistente de soporte Mandrake PC">
+    <div class="support-header">
+      <div>
+        <strong>Soporte Mandrake PC</strong>
+        <span>Asistente guiado</span>
+      </div>
+      <div class="support-actions">
+        <button class="support-icon-btn" type="button" onclick="reiniciarSoporte()">Reiniciar</button>
+        <button class="support-icon-btn" type="button" onclick="toggleSoporte(false)">Cerrar</button>
+      </div>
+    </div>
+    <div class="support-body" id="support-body"></div>
+  </aside>
 
   <div class="contact-fab-stack" aria-label="Canales de contacto directo">
     <a class="fab-btn fab-ig" href="https://www.instagram.com/mandrake_pc/?hl=es-la" target="_blank" rel="noopener noreferrer" aria-label="Ir al perfil de Instagram de Mandrake PC">
@@ -1073,6 +1255,234 @@
         btn.classList.remove('copied');
         btn.textContent = labelOriginal;
       }, 1800);
+    }
+
+    /* --- ASISTENTE DE SOPORTE --- */
+    const WA_BASE = 'https://wa.me/5492657307734?text=';
+    const CIERRE_SOPORTE = '¿Pudiste solucionar tu duda? Probá contactar con el equipo de Mandrake para darte una ayuda técnica.';
+
+    const SUPPORT_FLOW = {
+      inicio: {
+        bot: 'Hola, ¿cómo podemos ayudarte hoy?',
+        options: [
+          { label: 'Quiero realizar un presupuesto', next: 'presupuesto' },
+          { label: 'Tengo dudas sobre la confiabilidad y los turnos', next: 'confiabilidad' },
+          { label: '¿Cómo sé qué me conviene o si tienen promos/stock?', next: 'duda_frecuente' }
+        ]
+      },
+      presupuesto: {
+        bot: '¿Para qué servicio querés ver los precios actuales?',
+        options: [
+          { label: 'A. Consulta técnica', next: 'pres_a' },
+          { label: 'B. Armado de PC o mantenimiento', next: 'pres_b' },
+          { label: 'C. Instalación o actualización de SO / drivers', next: 'pres_c' },
+          { label: 'D. Seguridad de mi PC', next: 'pres_d' },
+          { label: 'Volver al inicio del chat', next: 'inicio' }
+        ]
+      },
+      pres_a: {
+        bot: 'Presupuesto — A. Consulta técnica:',
+        items: [
+          'Consultas y asesoramiento: acordar por WhatsApp; se tasa en el momento.',
+          'Comprobación de errores de PC: según falla; se informa con fotos.'
+        ],
+        waText: 'Hola equipo de Mandrake, quiero consultar por presupuesto de Consulta técnica.',
+        options: [
+          { label: 'Ver otras opciones de presupuesto', next: 'presupuesto' },
+          { label: 'Volver al inicio del chat', next: 'inicio' }
+        ]
+      },
+      pres_b: {
+        bot: 'Presupuesto — B. Armado de PC o mantenimiento:',
+        items: [
+          'Armado de PC: $10.000',
+          'Mantenimiento general (limpieza + pasta térmica): $8.000',
+          'Limpieza y mantenimiento completa con revisión de virus y optimización: $15.000',
+          'Optimización de PC: $5.000',
+          'Agregación de componentes simples: $2.000 c/u',
+          'Agregación de componentes con mucho desarmado (ej. placa madre): $5.000'
+        ],
+        waText: 'Hola equipo de Mandrake, quiero consultar por presupuesto de Armado de PC o mantenimiento.',
+        options: [
+          { label: 'Ver otras opciones de presupuesto', next: 'presupuesto' },
+          { label: 'Volver al inicio del chat', next: 'inicio' }
+        ]
+      },
+      pres_c: {
+        bot: 'Presupuesto — C. Instalación o actualización de SO / drivers:',
+        items: [
+          'Windows 10 u otro a elección: $8.000',
+          'Windows 11: $10.000',
+          'Actualización de BIOS: $8.000',
+          'Instalación de juegos: $3.000 c/u',
+          'Instalación de paquete Adobe (pack completo): $10.000',
+          'Instalación de paquete Adobe (por programa): $2.000 c/u',
+          'Activación de Windows 10 o 11: $2.000',
+          'Activación de programas de Office: $2.000',
+          'Instalación de elemento (ej. impresora): $2.000'
+        ],
+        waText: 'Hola equipo de Mandrake, quiero consultar por presupuesto de Instalación de SO / drivers.',
+        options: [
+          { label: 'Ver otras opciones de presupuesto', next: 'presupuesto' },
+          { label: 'Volver al inicio del chat', next: 'inicio' }
+        ]
+      },
+      pres_d: {
+        bot: 'Presupuesto — D. Seguridad de mi PC:',
+        items: [
+          'Análisis de virus: depende completamente del virus.',
+          'Limpieza y mantenimiento completa con revisión de virus y optimización: $15.000'
+        ],
+        waText: 'Hola equipo de Mandrake, quiero consultar por Seguridad de mi PC.',
+        options: [
+          { label: 'Ver otras opciones de presupuesto', next: 'presupuesto' },
+          { label: 'Volver al inicio del chat', next: 'inicio' }
+        ]
+      },
+      confiabilidad: {
+        bot: 'Confiabilidad y turnos:',
+        items: [
+          'Brindamos soporte remoto por AnyDesk o llamada normal, atención en nuestro domicilio con turno previo y visitas a domicilio en Villa Mercedes.',
+          'Nunca pedimos seña ni pago por adelantado, salvo que se trate de una consulta remota.',
+          'Los turnos se coordinan por WhatsApp según disponibilidad y modalidad.'
+        ],
+        waText: 'Hola equipo de Mandrake, tengo dudas sobre turnos y modalidad de atención.',
+        options: [
+          { label: 'Volver al inicio del chat', next: 'inicio' }
+        ]
+      },
+      duda_frecuente: {
+        bot: '¿Qué querés revisar primero?',
+        options: [
+          { label: 'Promociones vigentes', next: 'df_promos' },
+          { label: 'Productos en stock', next: 'df_stock' },
+          { label: 'Cómo funciona la revisión', next: 'df_revision' },
+          { label: 'Volver al inicio del chat', next: 'inicio' }
+        ]
+      },
+      df_promos: {
+        bot: 'Promociones actuales:',
+        items: [
+          'Nuevo Cliente (2 limpiezas): $11.000 (antes $16.000)',
+          'Promoción Gamer: $20.000 (antes $25.000)',
+          'Promoción para Editores: $18.000 (antes $22.000)'
+        ],
+        waText: 'Hola equipo de Mandrake, quiero consultar por las promociones.',
+        options: [
+          { label: 'Volver a la consulta', next: 'duda_frecuente' },
+          { label: 'Volver al inicio del chat', next: 'inicio' }
+        ]
+      },
+      df_stock: {
+        bot: 'Stock disponible:',
+        items: [
+          'Ryzen 3 3200G con disipador: $55.000 (incluye instalación gratis).',
+          'Discos en stock: para repuestos o trabajo liviano, consultar por WhatsApp.'
+        ],
+        waText: 'Hola equipo de Mandrake, quiero consultar por productos en stock.',
+        options: [
+          { label: 'Volver a la consulta', next: 'duda_frecuente' },
+          { label: 'Volver al inicio del chat', next: 'inicio' }
+        ]
+      },
+      df_revision: {
+        bot: 'Revisión y presupuesto:',
+        items: [
+          'Primero revisamos el equipo para confirmar el estado real y el presupuesto final.',
+          'Si hace falta algún repuesto extra, te avisamos antes de avanzar.'
+        ],
+        waText: 'Hola equipo de Mandrake, quiero coordinar una revisión.',
+        options: [
+          { label: 'Volver a la consulta', next: 'duda_frecuente' },
+          { label: 'Volver al inicio del chat', next: 'inicio' }
+        ]
+      }
+    };
+
+    let soporteInicializado = false;
+
+    function toggleSoporte(forzarEstado) {
+      const drawer = document.getElementById('support-drawer');
+      const btn = document.querySelector('.support-fab');
+      if (!drawer || !btn) return;
+      const abrir = typeof forzarEstado === 'boolean' ? forzarEstado : !drawer.classList.contains('open');
+      drawer.classList.toggle('open', abrir);
+      btn.setAttribute('aria-expanded', String(abrir));
+      if (abrir && !soporteInicializado) {
+        soporteInicializado = true;
+        renderPasoSoporte('inicio');
+      }
+    }
+
+    function reiniciarSoporte() {
+      const body = document.getElementById('support-body');
+      if (body) body.innerHTML = '';
+      renderPasoSoporte('inicio');
+    }
+
+    function renderPasoSoporte(key, userLabel) {
+      const body = document.getElementById('support-body');
+      const paso = SUPPORT_FLOW[key];
+      if (!body || !paso) return;
+
+      body.querySelectorAll('.chat-options').forEach((el) => el.remove());
+
+      if (userLabel) {
+        const userBubble = document.createElement('div');
+        userBubble.className = 'chat-msg user';
+        userBubble.textContent = userLabel;
+        body.appendChild(userBubble);
+      }
+
+      const botBubble = document.createElement('div');
+      botBubble.className = 'chat-msg bot';
+      const p = document.createElement('div');
+      p.textContent = paso.bot;
+      botBubble.appendChild(p);
+
+      if (paso.items && paso.items.length) {
+        const ul = document.createElement('ul');
+        ul.className = 'chat-list';
+        paso.items.forEach((txt) => {
+          const li = document.createElement('li');
+          li.textContent = txt;
+          ul.appendChild(li);
+        });
+        botBubble.appendChild(ul);
+      }
+
+      if (key !== 'inicio' && key !== 'presupuesto' && key !== 'duda_frecuente') {
+        const closing = document.createElement('div');
+        closing.className = 'chat-closing';
+        closing.textContent = CIERRE_SOPORTE;
+        botBubble.appendChild(closing);
+
+        const wa = document.createElement('a');
+        wa.className = 'chat-wa-link';
+        wa.target = '_blank';
+        wa.rel = 'noopener noreferrer';
+        wa.href = WA_BASE + encodeURIComponent(paso.waText || 'Hola equipo de Mandrake, tengo una consulta.');
+        wa.textContent = 'Contactar por WhatsApp';
+        botBubble.appendChild(wa);
+      }
+
+      body.appendChild(botBubble);
+
+      if (paso.options && paso.options.length) {
+        const optsWrap = document.createElement('div');
+        optsWrap.className = 'chat-options';
+        paso.options.forEach((opt) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'chat-opt-btn';
+          b.textContent = opt.label;
+          b.onclick = () => renderPasoSoporte(opt.next, opt.label);
+          optsWrap.appendChild(b);
+        });
+        body.appendChild(optsWrap);
+      }
+
+      body.scrollTop = body.scrollHeight;
     }
   </script>
 </body>
